@@ -22,7 +22,7 @@ product pages from the template name alone.
 
 | product | template suffix | collection |
 |---|---|---|
-| מגן ברך DOFEK – תמיכה ויציבות בכל צעד | `dofek-knee` | `knee` |
+| תומך ברך DOFEK – תמיכה ויציבות בכל צעד | `dofek-knee` | `knee` |
 | מדרסי DOFEK לעיסוי כף הרגל – נוחות ותמיכה בכל צעד | `dofek-insoles` | `foot` |
 | גרבי במבוק לעבודה – נוחות ורכות לאורך כל היום | `dofek-socks` | `foot` |
 | נעלי יחפנות DOFEK – חופש בכל צעד | `dofek-barefoot` | `shoes` |

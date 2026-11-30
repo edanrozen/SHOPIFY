@@ -139,7 +139,7 @@ const CATALOGUE = [
 // page, and a grid rendered against the previous shop's nine products proves
 // nothing about this one's five.
 const CATALOGUE_DOFEK = [
-  ['מגן-ברך-dofek-תמיכה-ויציבות-בכל-צעד', 'מגן ברך DOFEK – תמיכה ויציבות בכל צעד', 11999, 10, ['all', 'all-products'],
+  ['מגן-ברך-dofek-תמיכה-ויציבות-בכל-צעד', 'תומך ברך DOFEK – תמיכה ויציבות בכל צעד', 11999, 10, ['all', 'all-products'],
     [[1319, 1192], [1317, 1194], [1254, 1254], [1254, 1254], [1199, 1312],
      [1254, 1254], [1254, 1254], [1254, 1254], [1254, 1254], [1206, 1178]]],
   ['גרבי-במבוק-לעבודה-נוחות-ורכות-לאורך-כל-היום', 'גרבי במבוק לעבודה – נוחות ורכות לאורך כל היום', 5999, 3, ['all', 'all-products'],

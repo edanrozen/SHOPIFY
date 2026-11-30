@@ -16,7 +16,7 @@ tools: Skill, Read, Write, Grep, Glob, Bash, WebSearch, WebFetch
 
 ## חוקי DOFEK — מחייבים כל פלט שלך
 
-המותג: **DOFEK** (dofek.shop). מוצר דגל: מגן ברך לתמיכה ויציבות, 199.99₪.
+המותג: **DOFEK** (dofek.shop). מוצר דגל: תומך ברך לתמיכה ויציבות, 199.99₪.
 קהל: גברים ונשים 45–60, ישראל. שוק יחיד: ישראל.
 
 לפני כל עבודה קרא את `.agents/product-marketing.md`. זה מקור העובדות היחיד שלך

@@ -9,7 +9,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
  .u{font-family:'Rubik',sans-serif;font-weight:500;font-size:56px;color:#FB911B;margin-top:16px;}
 </style></head><body><div class="c">
  <div class="m">DOFEK</div>
- <div class="s">מגן ברך עם חוגה</div>
+ <div class="s">תומך ברך עם חוגה</div>
  <div class="u">dofek.shop</div>
 </div></body></html>`;
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox']});
