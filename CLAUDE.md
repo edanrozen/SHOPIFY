@@ -28,8 +28,9 @@ problem: show the arithmetic, and say `MISSING` rather than estimate.
 
 The full tree, who has actually produced work, who is blocked and on what, the
 vacant seats and the colliding names, is
-**`.claude/marketing-team/ORG.md`**. The marketing protocol — written for
-Eitan, now Tamar's — is `.claude/marketing-team/EITAN.md`.
+**`.claude/marketing-team/TREE.md`**, including the 21 seats retired on
+30.11 and why. The marketing protocol is
+`.claude/marketing-team/MARKETING_PROTOCOL.md`.
 
 **Nested delegation does not work.** A subagent gets no working `Task`
 tool, so Tamar and Nadav cannot convene a room — verified 25.11.2026.
