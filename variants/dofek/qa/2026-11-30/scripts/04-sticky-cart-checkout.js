@@ -7,11 +7,13 @@ const DESK=process.argv[2]==='desktop';
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 const dev=DESK?{viewport:{width:1440,height:900},deviceScaleFactor:1}:{...devices['iPhone 13']};
 const c=await b.newContext({...dev,locale:'he-IL',timezoneId:'Asia/Jerusalem'});
-const p=await c.newPage(); const out={mode:DESK?'desktop':'mobile'},cons=[];
+const p=await c.newPage();
+const go=async(u)=>{let last;for(let i=0;i<4;i++){try{return await p.goto(u,{waitUntil:'load',timeout:60000});}catch(e){last=e;await p.waitForTimeout(8000);}}throw last;};
+const out={mode:DESK?'desktop':'mobile'},cons=[];
 p.on('console',m=>{if(m.type()==='error')cons.push(m.text().slice(0,160));});
 p.on('pageerror',e=>cons.push('pageerror: '+String(e.message).slice(0,160)));
 const getCart=async()=>{for(let i=0;i<8;i++){const r=await p.evaluate(()=>fetch('/cart.js',{headers:{Accept:'application/json'}}).then(async r=>({s:r.status,j:r.ok?await r.json():null})).catch(()=>({s:0})));if(r.s===200)return r.j;await p.waitForTimeout(6000);}return{err:'429'};};
-out.status=(await p.goto(PDP,{waitUntil:'load',timeout:60000})).status();
+out.status=(await go(PDP)).status();
 await p.waitForTimeout(9000);
 // geometry + RTL + tables + size-guidance presence
 out.geom=await p.evaluate(()=>{
@@ -45,7 +47,7 @@ await p.waitForTimeout(8000);
 const cj=await getCart();
 out.cartAfterSticky=cj.err?cj:{count:cj.item_count,total:cj.total_price,items:(cj.items||[]).map(i=>({t:i.title.slice(0,50),vid:i.variant_id,vt:i.variant_title,q:i.quantity,line:i.final_line_price}))};
 // /cart page
-const cr=await p.goto('https://dofek.shop/cart',{waitUntil:'load',timeout:60000});
+const cr=await go('https://dofek.shop/cart');
 out.cartPage={status:cr.status(),url:p.url()};
 await p.waitForTimeout(4000);
 out.cartPageText=await p.evaluate(()=>(document.body.innerText||'').replace(/\s+/g,' ').slice(0,500));
