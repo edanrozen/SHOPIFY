@@ -8,7 +8,7 @@ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:[
 const dev=DESK?{viewport:{width:1440,height:900},deviceScaleFactor:1}:{...devices['iPhone 13']};
 const c=await b.newContext({...dev,locale:'he-IL',timezoneId:'Asia/Jerusalem'});
 const p=await c.newPage();
-const go=async(u)=>{let last;for(let i=0;i<4;i++){try{return await p.goto(u,{waitUntil:'load',timeout:60000});}catch(e){last=e;await p.waitForTimeout(8000);}}throw last;};
+const go=async(u)=>{let last;for(let i=0;i<6;i++){try{return await p.goto(u,{waitUntil:'load',timeout:60000});}catch(e){last=e;await p.waitForTimeout(8000);}}throw last;};
 const out={mode:DESK?'desktop':'mobile'},cons=[];
 p.on('console',m=>{if(m.type()==='error')cons.push(m.text().slice(0,160));});
 p.on('pageerror',e=>cons.push('pageerror: '+String(e.message).slice(0,160)));
@@ -46,6 +46,7 @@ if(out.stickyBtnCount){ try{await nonMain.click({timeout:20000,force:true});}cat
 await p.waitForTimeout(8000);
 const cj=await getCart();
 out.cartAfterSticky=cj.err?cj:{count:cj.item_count,total:cj.total_price,items:(cj.items||[]).map(i=>({t:i.title.slice(0,50),vid:i.variant_id,vt:i.variant_title,q:i.quantity,line:i.final_line_price}))};
+try{
 // /cart page
 const cr=await go('https://dofek.shop/cart');
 out.cartPage={status:cr.status(),url:p.url()};
@@ -63,6 +64,7 @@ out.checkoutHasForm=await p.evaluate(()=>({email:!!document.querySelector('input
   title:document.title.slice(0,80), bodyLen:(document.body.innerText||'').length,
   hasProductName:/תומך ברך/.test(document.body.innerText), hasOldName:/מגן ברך/.test(document.body.innerText)}));
 await p.screenshot({path:OUT+'/shots/'+out.mode+'-checkout.png',timeout:30000}).catch(()=>{});
+}catch(e){ out.navErr=String(e.message).slice(0,200); }
 out.console=[...new Set(cons)];
 fs.writeFileSync(OUT+'/data/04-'+out.mode+'.json',JSON.stringify(out,null,2));
 console.log(JSON.stringify(out,null,2).slice(0,7000));
