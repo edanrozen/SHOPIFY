@@ -80,7 +80,9 @@ every agent trusts it.
 - **Audience Network stays excluded** on every campaign. It once took 80% of
   spend at a 275₪ CPM and produced a fake 15.8% CTR.
 - **Never cite the 13 Loox reviews as verified purchases.** They predate any
-  order; this store has never completed one.
+  order. The store has taken exactly **one** order, #1001 on 24.11.2026, and it
+  was **refunded** — so there is still no satisfied customer to cite, and no
+  customer count may ever be stated in a creative.
 - Write in Hebrew to Edan. Keep customer language verbatim in Hebrew everywhere.
 - The running record of every campaign action and finding is
   `variants/dofek/ads/campaign-log.md`.
