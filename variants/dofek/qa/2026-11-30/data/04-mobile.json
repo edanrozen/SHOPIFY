@@ -1,0 +1,89 @@
+{
+  "mode": "mobile",
+  "status": 200,
+  "geom": {
+    "dir": "rtl",
+    "lang": "he",
+    "atc": {
+      "docY": 1917,
+      "h": 54
+    },
+    "sizeRowLabels": {
+      "docY": 1851
+    },
+    "kaching": {
+      "docY": 1095,
+      "h": 614
+    },
+    "tables": [
+      {
+        "cls": "dl-cmp",
+        "docY": 9340,
+        "w": 351,
+        "h": 525,
+        "scrollW": 351,
+        "clientW": 351,
+        "parent": {
+          "cls": "pl-wrap",
+          "ox": "visible",
+          "sw": 390,
+          "cw": 390
+        },
+        "dir": "rtl",
+        "first": "תכונה DOFEK שרוול ברך רגיל וסת לחץ שאפשר לכוון אחרי שלובשים יש אין שני מייצבי צד"
+      }
+    ],
+    "sizeGuide": {
+      "hasHeqef": false,
+      "hasTavlat": false,
+      "hasRange": false,
+      "hasKg": false
+    },
+    "docH": 12450,
+    "vw": 390,
+    "descBlocks": [
+      {
+        "cls": " spacing-style text-block text-block--AM0w5UWFsdHR",
+        "len": 0
+      },
+      {
+        "cls": " spacing-style text-block text-block--AZGZHc2xIQWp",
+        "len": 0
+      }
+    ],
+    "h1": [
+      "מגן ברך DOFEK"
+    ],
+    "overflowX": null
+  },
+  "sticky": [
+    {
+      "tag": "DIV",
+      "cls": "dp-bar is-on",
+      "txt": "199.99 ₪ שחור / M הוספה לסל",
+      "pos": "fixed"
+    }
+  ],
+  "atcButtonsCount": 2,
+  "stickyBtnCount": 1,
+  "cartAfterSticky": {
+    "count": 1,
+    "total": 18000,
+    "items": [
+      {
+        "t": "תומך ברך DOFEK – תמיכה ויציבות בכל צעד - שחור / M",
+        "vid": 67897878380596,
+        "vt": "שחור / M",
+        "q": 1,
+        "line": 18000
+      }
+    ]
+  },
+  "navErr": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://dofek.shop/cart\nCall log:\n\u001b[2m  - navigating to \"https://dofek.shop/cart\", waiting until \"load\"\u001b[22m\n",
+  "console": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "pageerror: Failed to fetch",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Required ref \"cartBubbleCount\" not found in component cart-icon"
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "size": "XXL",
+  "tag": "mob-XXL",
+  "pdpStatus": 200,
+  "pickers": [
+    {
+      "name": "kaching-bundles-deal-312d7e27cb759",
+      "tag": "INPUT",
+      "value": "hFcm",
+      "opts": null,
+      "label": "מגן הברך של DOFEK מבצע בלאק פריידי על כל",
+      "checked": true,
+      "docY": 0,
+      "inKaching": true,
+      "vis": false
+    },
+    {
+      "name": "",
+      "tag": "SELECT",
+      "value": "שחור",
+      "opts": [
+        "שחור",
+        "לבן"
+      ],
+      "label": "מגן הברך של DOFEK מבצע בלאק פריידי על כל",
+      "docY": 1282,
+      "inKaching": true,
+      "vis": true
+    },
+    {
+      "name": "",
+      "tag": "SELECT",
+      "value": "M",
+      "opts": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "label": "מגן הברך של DOFEK מבצע בלאק פריידי על כל",
+      "docY": 1282,
+      "inKaching": true,
+      "vis": true
+    },
+    {
+      "name": "kaching-bundles-deal-312d7e27cb759",
+      "tag": "INPUT",
+      "value": "AUUU",
+      "opts": null,
+      "label": "DOFEK חבילת מפסיקים לסבול של דופק 139.99",
+      "checked": false,
+      "docY": 0,
+      "inKaching": true,
+      "vis": false
+    },
+    {
+      "name": "id",
+      "tag": "SELECT",
+      "value": "67897878380596",
+      "opts": [
+        "67897878380596",
+        "67897881722932",
+        "67897881755700",
+        "67897881788468",
+        "67897881821236",
+        "67897881854004",
+        "67897881886772",
+        "67897881919540"
+      ],
+      "label": "בחירת צבע ומידה",
+      "docY": 0,
+      "inKaching": false,
+      "vis": false
+    },
+    {
+      "name": "dp-opt-1",
+      "tag": "INPUT",
+      "value": "שחור",
+      "opts": null,
+      "label": "שחור",
+      "checked": true,
+      "docY": 1775,
+      "inKaching": false,
+      "vis": true
+    },
+    {
+      "name": "dp-opt-1",
+      "tag": "INPUT",
+      "value": "לבן",
+      "opts": null,
+      "label": "לבן",
+      "checked": false,
+      "docY": 1775,
+      "inKaching": false,
+      "vis": true
+    },
+    {
+      "name": "dp-opt-2",
+      "tag": "INPUT",
+      "value": "M",
+      "opts": null,
+      "label": "M",
+      "checked": true,
+      "docY": 1874,
+      "inKaching": false,
+      "vis": true
+    },
+    {
+      "name": "dp-opt-2",
+      "tag": "INPUT",
+      "value": "L",
+      "opts": null,
+      "label": "L",
+      "checked": false,
+      "docY": 1874,
+      "inKaching": false,
+      "vis": true
+    },
+    {
+      "name": "dp-opt-2",
+      "tag": "INPUT",
+      "value": "XL",
+      "opts": null,
+      "label": "XL",
+      "checked": false,
+      "docY": 1874,
+      "inKaching": false,
+      "vis": true
+    },
+    {
+      "name": "dp-opt-2",
+      "tag": "INPUT",
+      "value": "XXL",
+      "opts": null,
+      "label": "XXL",
+      "checked": false,
+      "docY": 1874,
+      "inKaching": false,
+      "vis": true
+    }
+  ],
+  "kachingSizeLabels": {
+    "hasXLL": false,
+    "hasXXL": true,
+    "optionTexts": [
+      "שחור|שחור",
+      "לבן|לבן",
+      "M|M",
+      "L|L",
+      "XL|XL",
+      "XXL|XXL"
+    ]
+  },
+  "pageTextHasXLL": false,
+  "pageTextHasXXL": true,
+  "geometry": {
+    "atc": {
+      "docY": 1917,
+      "h": 54,
+      "w": 207
+    },
+    "sizeRow": {
+      "docY": 1874,
+      "h": 2,
+      "w": 2
+    },
+    "tables": [
+      {
+        "cls": "dl-cmp",
+        "docY": 9340,
+        "w": 351,
+        "h": 525,
+        "scrollW": 351,
+        "clientW": 351,
+        "overflowParent": {
+          "cls": "pl-wrap",
+          "ox": "visible",
+          "sw": 390,
+          "cw": 390
+        },
+        "head": "תכונה DOFEK שרוול ברך רגיל וסת לחץ שאפשר לכוון אחרי שלובשים יש אין שני מייצבי צד לאורך המפרק יש אין כרית ג׳ל ייעודית סבי"
+      }
+    ],
+    "docHeight": 12450,
+    "vw": 390,
+    "sizeTableLike": []
+  },
+  "clickedTheme": {
+    "found": 1,
+    "docY": 1851
+  },
+  "afterSelect": {
+    "url": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?variant=67897881788468",
+    "themeChecked": [
+      "שחור",
+      "XXL"
+    ],
+    "hiddenIdSelect": "67897881788468",
+    "hiddenIdOptions": [
+      "67897878380596|שחור / M",
+      "67897881722932|שחור / L",
+      "67897881755700|שחור / XL",
+      "67897881788468|שחור / XXL",
+      "67897881821236|לבן / M",
+      "67897881854004|לבן / L",
+      "67897881886772|לבן / XL",
+      "67897881919540|לבן / XXL"
+    ],
+    "kachingChecked": [
+      "hFcm"
+    ],
+    "kachingSelects": [
+      {
+        "val": "שחור",
+        "opts": [
+          "שחור",
+          "לבן"
+        ]
+      },
+      {
+        "val": "XXL",
+        "opts": [
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "priceShown": [
+      "199.99 ₪",
+      "180.00 ₪",
+      "259.99 ₪"
+    ]
+  },
+  "cart": {
+    "items": []
+  },
+  "cartAddPosts": [
+    {
+      "url": "https://dofek.shop/cart/clear.js",
+      "post": null
+    },
+    {
+      "url": "https://dofek.shop/cart/add.js",
+      "post": "{\"items\":[{\"id\":67897881788468,\"quantity\":1,\"properties\":{\"__kaching_bundles\":\"{\\\"deal\\\":\\\"fkz8\\\",\\\"pp\\\":15449665404980,\\\"main\\\":true,\\\"v\\\":\\\"a940094c-8799-44f0-96a1-18cd6c23c486\\\",\\\"id\\\":\\\"Egr8\\\",\\\"bid\\\":\\\"hFcm\\\"}\"}}]}"
+    },
+    {
+      "url": "https://dofek.shop/cart/add",
+      "post": "------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"properties[__kaching_bundles]\"\r\n\r\n{\"deal\":\"fkz8\",\"pp\":15449665404980,\"main\":true,\"v\":\"a940094c-8799-44f0-96a1-18cd6c23c486\",\"id\":\"Egr8\",\"bid\":\"hFcm\"}\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"form_type\"\r\n\r\nproduct\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"utf8\"\r\n\r\n✓\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n67897881788468\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"dp-opt-1\"\r\n\r\nשחור\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"dp-opt-2\"\r\n\r\nXXL\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"quantity\"\r\n\r\n1\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"product-id\"\r\n\r\n15449665404980\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq\r\nContent-Disposition: form-data; name=\"section-id\"\r\n\r\ntemplate--28345564659764__buy\r\n------WebKitFormBoundaryBXMrYx4ndMBfXmDq--\r\n"
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "pageerror",
+      "text": "Failed to fetch"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "type": "warning",
+      "text": "No available adapters."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    }
+  ],
+  "httpErrors": [
+    {
+      "s": 429,
+      "url": "https://dofek.shop/.well-known/shopify/fec/produce",
+      "t": "ping"
+    },
+    {
+      "s": 429,
+      "url": "https://dofek.shop/.well-known/shopify/fec/produce",
+      "t": "ping"
+    },
+    {
+      "s": 429,
+      "url": "https://dofek.shop/cart/add.js",
+      "t": "fetch"
+    },
+    {
+      "s": 429,
+      "url": "https://dofek.shop/cart/add",
+      "t": "document"
+    },
+    {
+      "s": 429,
+      "url": "https://dofek.shop/cart.js",
+      "t": "fetch"
+    }
+  ],
+  "netfail": [
+    {
+      "url": "blob:https://dofek.shop/e25d8c8c-ff17-4fb4-abdb-e06246b7cc3f",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:https://dofek.shop/871df6c6-12b2-42da-b282-4b26ca1c1515",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://rgu1ui-ta.myshopify.com/api/2026-07/graphql.json?operation_name=FetchMediaImages",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://connect.facebook.net/en_US/fbevents.js",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://bundles-stats.kachingappz.app/impressions",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rgu1ui-ta.myshopify.com/api/2026-07/graphql.json?operation_name=FetchNativeBundleProductIds",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://loox.io/widget/ny9XJ-cvX1/loox.1789113085428.js?shop=rgu1ui-ta.myshopify.com",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://monorail-edge.shopifysvc.com/v1/produce",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://dofek.shop/.well-known/shopify/monorail/unstable/produce_batch",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://shop.app/accounts/pre_auth?client_id=c58db85d-0420-4aef-9d92-0d3d2574b24d&analytics_trace_id=ffc9d6f8-3097-4e40-9939-cd14d3168e62&fl",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://rgu1ui-ta.myshopify.com/api/2026-07/graphql.json?operation_name=FetchDealBlocks",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://challenges.cloudflare.com/turnstile/v0/g/b9d4778be3d9/api.js?onload=_16d2d9c4742eae3aeb81c375&render=explicit",
+      "err": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
+  ]
+}

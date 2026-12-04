@@ -1,0 +1,76 @@
+{
+  "mobile": {
+    "status": 200,
+    "overflow": {
+      "docScrollW": 390,
+      "innerW": 390,
+      "canScrollX": 0,
+      "offenders": []
+    }
+  },
+  "links": [
+    "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?variant=67897878380596#MainContent",
+    "https://dofek.shop/collections/all",
+    "https://dofek.shop/collections/knee",
+    "https://dofek.shop/collections/shoes",
+    "https://dofek.shop/collections/foot",
+    "https://dofek.shop/",
+    "https://dofek.shop/cart",
+    "https://dofek.shop/products/%D7%A0%D7%A2%D7%9C%D7%99-%D7%99%D7%97%D7%A4%D7%A0%D7%95%D7%AA-%D7%9C%D7%A7%D7%A8%D7%A7%D7%95%D7%A2-%D7%A9%D7%9C-dofek",
+    "https://dofek.shop/products/%D7%9E%D7%93%D7%A8%D7%A1%D7%99-dofek-%D7%9C%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%9B%D7%A3-%D7%94%D7%A8%D7%92%D7%9C-%D7%A0%D7%95%D7%97%D7%95%D7%AA-%D7%95%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93-1",
+    "https://dofek.shop/products/%D7%A0%D7%A2%D7%9C%D7%99-%D7%99%D7%97%D7%A4%D7%A0%D7%95%D7%AA-dofek-%D7%97%D7%95%D7%A4%D7%A9-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93",
+    "https://dofek.shop/products/%D7%92%D7%A8%D7%91%D7%99-%D7%91%D7%9E%D7%91%D7%95%D7%A7-%D7%9C%D7%A2%D7%91%D7%95%D7%93%D7%94-%D7%A0%D7%95%D7%97%D7%95%D7%AA-%D7%95%D7%A8%D7%9B%D7%95%D7%AA-%D7%9C%D7%90%D7%95%D7%A8%D7%9A-%D7%9B%D7%9C-%D7%94%D7%99%D7%95%D7%9D",
+    "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?variant=67897878380596#dp-buy",
+    "https://dofek.shop/pages/about",
+    "https://dofek.shop/pages/shipping-returns",
+    "https://dofek.shop/pages/faq",
+    "https://dofek.shop/pages/contact",
+    "https://dofek.shop/search",
+    "https://dofek.shop/pages/data-sharing-opt-out",
+    "https://dofek.shop/policies/privacy-policy",
+    "https://dofek.shop/policies/refund-policy",
+    "https://dofek.shop/policies/terms-of-service",
+    "https://dofek.shop/policies/shipping-policy",
+    "https://dofek.shop/policies/contact-information",
+    "https://dofek.shop/customer_authentication/redirect?locale=he&region_country=IL",
+    "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?_pos=1&_sid=d707e5a7a&_ss=r"
+  ],
+  "anchors": [
+    {
+      "href": "#MainContent",
+      "target": true
+    },
+    {
+      "href": "#dp-buy",
+      "target": true
+    }
+  ],
+  "h1": [
+    "מגן ברך DOFEK"
+  ],
+  "altsOldName": 18,
+  "altsTotal": 47,
+  "looxQuotes": [
+    "מגן ברך DOFEK",
+    "מגן הברך של DOFEK",
+    "רוכשים עכשיו את מגן הברך DOFEK"
+  ],
+  "desktop": {
+    "status": 200,
+    "overflow": {
+      "docScrollW": 101439,
+      "innerW": 1440,
+      "canScrollX": 0,
+      "offenders": [
+        {
+          "tag": "A",
+          "cls": "skip-to-content-link button-secondary",
+          "left": -99999,
+          "right": -99883,
+          "w": 116,
+          "ox": "visible"
+        }
+      ]
+    }
+  }
+}

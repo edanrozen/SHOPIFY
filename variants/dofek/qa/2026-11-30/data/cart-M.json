@@ -1,0 +1,54 @@
+{
+  "size": "M",
+  "mode": "main",
+  "pdpStatus": 200,
+  "cartBefore": {
+    "count": 0,
+    "items": []
+  },
+  "clicked": {
+    "found": 1
+  },
+  "urlAfterSelect": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?variant=67897878380596",
+  "hiddenId": "67897878380596",
+  "themeChecked": [
+    "שחור",
+    "M"
+  ],
+  "cartAfter": {
+    "count": 1,
+    "total": 18000,
+    "items": [
+      {
+        "title": "תומך ברך DOFEK – תמיכה ויציבות בכל צעד - שחור / M",
+        "vid": 67897878380596,
+        "vt": "שחור / M",
+        "q": 1,
+        "price": 19999,
+        "line": 18000,
+        "bundle": true
+      }
+    ]
+  },
+  "urlNow": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93?variant=67897878380596",
+  "posts": [
+    {
+      "t": 1796044060646,
+      "url": "https://dofek.shop/cart/add.js",
+      "m": "POST",
+      "post": "{\"items\":[{\"id\":67897878380596,\"quantity\":1,\"properties\":{\"__kaching_bundles\":\"{\\\"deal\\\":\\\"fkz8\\\",\\\"pp\\\":15449665404980,\\\"main\\\":true,\\\"v\\\":\\\"a940094c-8799-44f0-96a1-18cd6c23c486\\\",\\\"id\\\":\\\"Egr8\\\",\\\"bid\\\":\\\"hFcm\\\"}\"}}]}"
+    }
+  ],
+  "cartResponses": [
+    {
+      "s": 200,
+      "url": "https://dofek.shop/cart/add.js"
+    }
+  ],
+  "console": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "pageerror: Failed to fetch",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Required ref \"cartBubbleCount\" not found in component cart-icon"
+  ]
+}
