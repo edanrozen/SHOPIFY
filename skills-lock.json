@@ -371,6 +371,223 @@
       "sourceType": "github",
       "skillPath": "skills/video/SKILL.md",
       "computedHash": "76445cee7d4c53d0a64a24967e6e6d4835a8626c785ac5b34cb8d1d79a88eaf3"
+    },
+    "shared": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/shared/SKILL.md",
+      "computedHash": null
+    },
+    "facebook-ads": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/facebook-ads/SKILL.md",
+      "computedHash": "d9200a776fd4be93ac60c03ec720d283aa64138a5b6f5de7ce65d009b76cb0c8"
+    },
+    "competitor-ads-analyst": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/competitor-ads-analyst/SKILL.md",
+      "computedHash": "173a6b4f78f9641cbf7020a47a3fa96124957123f4cf7648eb8697bb0413ae70"
+    },
+    "wasted-spend-finder": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/wasted-spend-finder/SKILL.md",
+      "computedHash": "8e8248bd7bd695457c46b437df192891a5362947bd0de96ac72116783f1d88b1"
+    },
+    "account-structure-review": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/account-structure-review/SKILL.md",
+      "computedHash": "da43e792e037cf502b1a0b4f37e4baf1cf953a3305db062b0b1a20ddfff00e68"
+    },
+    "cross-platform-audit": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/cross-platform-audit/SKILL.md",
+      "computedHash": "d8de92530075056f2824c64fe2e671356711b46e45c406b1d6411db3be598c02"
+    },
+    "tiktok-ads": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/tiktok-ads/SKILL.md",
+      "computedHash": "3346258a16f2a781415ee511f8c554c92b43f662b8a9cb97d8a1208c03a0db7d"
+    },
+    "utm-attribution-strategy": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/utm-attribution-strategy/SKILL.md",
+      "computedHash": "7c582ce934a9212d1e2c339d9f469aea6a6ffa4b05c6255734c1f2e2cd856bb3"
+    },
+    "cro-auditor": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/cro-auditor/SKILL.md",
+      "computedHash": "3731fff284343fe502523c80e734a66ea471ad624b872f10df4787f48cffaf17"
+    },
+    "landing-page-optimizer": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-optimizer/SKILL.md",
+      "computedHash": "25a66319062bb96721a9638eaa19d3af3cb61680fa943845c220f5f6c5016406"
+    },
+    "shopify": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/shopify/SKILL.md",
+      "computedHash": "8d846356e4a58193bb7f2a5b504e6790fbcd8e485a8104a09522c348648e8a04"
+    },
+    "ab-testing-framework": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/ab-testing-framework/SKILL.md",
+      "computedHash": "3403bd69091afe902f5bfe63189a708e265b8aa42eb2bb5a28c5b110a58e9b43"
+    },
+    "customer-journey-mapping": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/customer-journey-mapping/SKILL.md",
+      "computedHash": "1e05f6e2cc211ba8dffea1d28c4bb53d513a8b50005fdfc5b80f33ccb3386d88"
+    },
+    "pricing-strategy": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/pricing-strategy/SKILL.md",
+      "computedHash": "952b202f2d700966a756b4e7939c811666ebef39e6d124ec9cd13c533d507568"
+    },
+    "retention-churn-prevention": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/retention-churn-prevention/SKILL.md",
+      "computedHash": "03e32225aa6940eb28672bbd44d877b242d0f2341fc676fb5911fe72d41ec85f"
+    },
+    "icp-research": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/icp-research/SKILL.md",
+      "computedHash": "80175a7361d46ee8ac376686a865b5650cf953a85cfc45042f85d4a8d763cba5"
+    },
+    "market-research": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/market-research/SKILL.md",
+      "computedHash": "6c3ca6613cc1fb4c8cdd42653d3860e59a5f41d0fd3a271c99c3a968d98ef778"
+    },
+    "research-digest": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/research-digest/SKILL.md",
+      "computedHash": "fa1337b7c139062eb672a7064fcb8d85cdf7ff8b752694c69ab78b72a92a0486"
+    },
+    "brand-dna": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/brand-dna/SKILL.md",
+      "computedHash": "a273bfa6217b729d43cfe5353311a58928d4e41336671f03a6251d5c1a1a3723"
+    },
+    "brand-voice-guidelines": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/brand-voice-guidelines/SKILL.md",
+      "computedHash": "6342a138906a4bbfefed60ca23cf7bdec56de26e204d0d1164712df6c0295eb3"
+    },
+    "copywriting-frameworks": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/copywriting-frameworks/SKILL.md",
+      "computedHash": "96cea7e88f16cfbf1ed6b93d0c32bfcade8ede3dc22c6c6c5234e49b1708979a"
+    },
+    "content-creator": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/content-creator/SKILL.md",
+      "computedHash": "ab6b8a1aa5b0ad68b24234cb74f2672f067a85bac71b376dbdf77dad8ce3722f"
+    },
+    "social-media-strategy": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/social-media-strategy/SKILL.md",
+      "computedHash": "06779954221d2dd9ed8e0abfdbff2c29f0eac0da989869c15ef74fb9aac8ff37"
+    },
+    "email-composer": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/email-composer/SKILL.md",
+      "computedHash": "a57f202f372e7818c7cffc6f1196ce5a861aa3c8ca80aebb1b81361ad14ef3d2"
+    },
+    "google-analytics": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/google-analytics/SKILL.md",
+      "computedHash": "42ae4f8bf80c0516c95c0c23c323b5a04a0058fca210d71722617be9eb2bf3fd"
+    },
+    "pro-report-builder": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/pro-report-builder/SKILL.md",
+      "computedHash": "833140a71f7d6dbffce2b0c0ddc1f9e90ac6d45a31224afb3b0cb28082335aa6"
+    },
+    "html-report-builder": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/html-report-builder/SKILL.md",
+      "computedHash": "be1a7db4e1f796a8d47c9a8fa45202747ad753fadbbea32e87d240d622be48a7"
+    },
+    "data-viz-deck": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/data-viz-deck/SKILL.md",
+      "computedHash": "0022704166f3613a43b6a53208b7f9a94b7baaf2c0a00c2fdb3f54ec92451f7f"
+    },
+    "technical-seo-audit": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/technical-seo-audit/SKILL.md",
+      "computedHash": "af30f9f9ca8381e8aa502577dcce2dbccf8ab95fe3656e5a5d0e80c2f73cd2f3"
+    },
+    "schema-markup-generator": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/schema-markup-generator/SKILL.md",
+      "computedHash": "fda6e2b1058614a2a62de534bb2147da9a0cafeb3177e5c74db257e7116a7b19"
+    },
+    "aeo-geo-optimizer": {
+      "source": "thatrebeccarae/claude-marketing",
+      "commit": "a8a63ec1341f05ec9c1e9cb52b4edeb14e3bdcba",
+      "sourceType": "github",
+      "skillPath": "skills/aeo-geo-optimizer/SKILL.md",
+      "computedHash": "ba1f832c254692dd414f053a75cabebc1a73e07cc3a5c832ddce5d61a32bc4f1"
     }
   }
 }
