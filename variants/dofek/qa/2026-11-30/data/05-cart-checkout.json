@@ -1,0 +1,12 @@
+{
+  "pdp": 200,
+  "cartLinkCount": 1,
+  "gotoCartErr": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://dofek.shop/cart\nCall log:\n\u001b[2m  - navigating to \"https://dofek.shop/cart\", waiting until \"domcontentload",
+  "urlNow": "chrome-error://chromewebdata/",
+  "console": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "pageerror: Failed to fetch",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Required ref \"cartBubbleCount\" not found in component cart-icon"
+  ]
+}
