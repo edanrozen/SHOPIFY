@@ -1,0 +1,127 @@
+[
+ {
+  "url": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/collections/all",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/collections/knee",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/collections/shoes",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/collections/foot",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/cart",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%A0%D7%A2%D7%9C%D7%99-%D7%99%D7%97%D7%A4%D7%A0%D7%95%D7%AA-%D7%9",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%9E%D7%93%D7%A8%D7%A1%D7%99-dofek-%D7%9C%D7%A2%D7%99%D7%A1%D7%95",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%A0%D7%A2%D7%9C%D7%99-%D7%99%D7%97%D7%A4%D7%A0%D7%95%D7%AA-dofek",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%92%D7%A8%D7%91%D7%99-%D7%91%D7%9E%D7%91%D7%95%D7%A7-%D7%9C%D7%A",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/pages/about",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/pages/shipping-returns",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/pages/faq",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/pages/contact",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/search",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/pages/data-sharing-opt-out",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/policies/privacy-policy",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/policies/refund-policy",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/policies/terms-of-service",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/policies/shipping-policy",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/policies/contact-information",
+  "status": "200",
+  "redirect": ""
+ },
+ {
+  "url": "https://dofek.shop/customer_authentication/redirect?locale=he&region_country=IL",
+  "status": "302",
+  "redirect": "https://account.tinybloom.us/?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3M"
+ },
+ {
+  "url": "https://dofek.shop/products/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9",
+  "status": "200",
+  "redirect": ""
+ }
+]
