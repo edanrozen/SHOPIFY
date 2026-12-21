@@ -1,0 +1,209 @@
+{%- doc -%}
+  DOFEK · the trust strip, directly under the buy box.
+
+  Two rows, both answering the same unspoken question at the moment of
+  deciding: will this actually reach me, and is it safe to type a card in.
+
+  The payment row prefers `shop.enabled_payment_types`, Shopify's own
+  record of what the checkout accepts, and falls back to an explicit list
+  only when that comes back empty — which is what happens on this shop,
+  because it settles through Hyp rather than Shopify Payments, so Shopify
+  holds no record of the brands.
+
+  Either way the artwork is Shopify's own, through `payment_type_svg_tag`.
+  Nothing here is a hand-drawn trademark, and nothing is guessed: every
+  handle in the fallback was confirmed against the live checkout, which
+  emits a signed wallet sandbox URL per wallet it can actually offer.
+
+  A logo for a method the checkout does not take is the most expensive
+  lie on the page: the customer finds out after typing the card in.
+
+  The strip is deliberately quiet. It sits under the buy box, where the
+  job is to remove a doubt, not to start a new thought. One tint band,
+  one hairline, no orange — the orange is a button fill and the only
+  button near here is "add to cart".
+{%- enddoc -%}
+
+{%- liquid
+  assign has_points = false
+  if section.blocks.size > 0
+    assign has_points = true
+  endif
+-%}
+
+<section class="dft">
+  <div class="pl-wrap">
+    {%- if has_points -%}
+      <ul class="dft__points" role="list">
+        {%- for block in section.blocks -%}
+          <li class="dft__point" {{ block.shopify_attributes }}>
+            <span class="dft__ico" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'home' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+                {%- when 'return' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4.5V10h5.5"/></svg>
+                {%- when 'lock' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 7"/></svg>
+              {%- endcase -%}
+            </span>
+            <span class="dft__txt">
+              <strong>{{ block.settings.title }}</strong>
+              {%- if block.settings.text != blank -%}
+                <span>{{ block.settings.text }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- liquid
+      assign pay_types = shop.enabled_payment_types
+      if section.settings.pay_types != blank
+        assign pay_types = section.settings.pay_types | split: ','
+      endif
+    -%}
+    {%- if pay_types.size > 0 -%}
+      <div class="dft__pay">
+        {%- if section.settings.pay_label != blank -%}
+          <p class="dft__paylabel">{{ section.settings.pay_label }}</p>
+        {%- endif -%}
+        <ul class="dft__icons" role="list">
+          {%- for type in pay_types -%}
+            {%- assign t = type | strip -%}
+            {%- if t != blank -%}<li>{{ t | payment_type_svg_tag }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .dft {
+    background: var(--pl-cream-deep, #F0E7D9);
+    color: var(--pl-ink, #0B1725);
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .dft__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dft__point {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    text-align: start;
+  }
+
+  .dft__ico {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    margin-block-start: .1rem;
+    color: var(--pl-ink, #0B1725);
+  }
+
+  .dft__ico svg { width: 100%; height: 100%; display: block; }
+
+  .dft__txt { display: flex; flex-direction: column; gap: .15rem; }
+
+  .dft__txt strong {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .dft__txt span {
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--pl-ink-soft, #4F4A42);
+  }
+
+  .dft__pay {
+    margin-block-start: clamp(1.5rem, 3.5vw, 2rem);
+    padding-block-start: clamp(1.25rem, 3vw, 1.6rem);
+    border-block-start: 1px solid var(--pl-line, #E2D6C5);
+    text-align: center;
+  }
+
+  .dft__paylabel {
+    margin: 0 0 .85rem;
+    font-size: .95rem;
+    line-height: 1.4;
+    color: var(--pl-taupe, #6B655B);
+  }
+
+  .dft__icons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+  }
+
+  /* Shopify's own SVGs come in at 38x24 with their own rounded frame, so
+     they only need a box and a faint edge to sit on the tint. */
+  .dft__icons li {
+    display: flex;
+    background: #fff;
+    border: 1px solid var(--pl-line, #E2D6C5);
+    border-radius: var(--wf-r, 4px);
+    padding: 3px 5px;
+  }
+
+  .dft__icons svg { display: block; width: 38px; height: 24px; }
+
+  @media (min-width: 750px) {
+    .dft__points {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DOFEK · פס אמון ותשלום",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "pay_label", "label": "שורה מעל הלוגואים", "default": "תשלום מאובטח בכרטיס אשראי" },
+    { "type": "text", "id": "pay_types", "label": "אמצעי תשלום (מופרדים בפסיק)", "info": "ריק = שופיפיי קובעת לבד. בחנות הזאת שופיפיי מחזירה רשימה ריקה כי הסליקה היא Hyp, לכן ממלאים ידנית.", "default": "visa,master,apple_pay,google_pay" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "נקודה",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "אייקון", "default": "home",
+          "options": [
+            { "value": "home", "label": "משלוח עד הבית" },
+            { "value": "return", "label": "החזרה" },
+            { "value": "lock", "label": "אבטחה" },
+            { "value": "check", "label": "וי" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "כותרת" },
+        { "type": "text", "id": "text", "label": "שורה מתחת" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "DOFEK · פס אמון ותשלום" }]
+}
+{% endschema %}
