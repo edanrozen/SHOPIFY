@@ -4538,3 +4538,48 @@ CTR 10.15%, 26 עגלות, 9.43₪ לעגלה — הופקו תחת אופטימ
 
 אותה תקלת צילום: Playwright מצלם את החנות כדף ריק, כולל את האתר החי.
 האימות כאן הוא DOM בלבד. **התמה לא פורסמה.**
+
+### 🔴 תיקון — Apple Pay ו-Google Pay כן קיימים. עידן צדק.
+
+🗣️ **עידן:** *«יש Apple Pay ו google pay»*
+
+כתבתי למעלה «אין Apple Pay, אין Google Pay», על סמך
+`paymentSettings.supportedDigitalWallets: []`. **זה היה מסקנה שגויה
+משדה נכון.** השדה הזה מדווח על ארנקים של **Shopify Payments** בלבד;
+בחנות שסולקת דרך Hyp הוא ריק גם כשהארנקים עובדים.
+
+**איך נבדק הפעם — בקופה האמיתית, לא בהגדרות:**
+נוספה יחידה לסל דרך `/cart/add.js`, נטען `/checkout`, ובדף נמצאו
+**כתובות sandbox חתומות ב-HMAC** של שופיפיי, אחת לכל ארנק שהחנות
+יכולה להציע:
+
+```
+checkout.shopify.com/77707149364/sandboxes/wallets?...&wallet=APPLE_PAY&hmac=…
+checkout.shopify.com/77707149364/sandboxes/wallets?...&wallet=GOOGLE_PAY&hmac=…
+checkout.shopify.com/77707149364/sandboxes/wallets?...&wallet=PAYPAL_EXPRESS&hmac=…
+```
+
+שופיפיי מייצרת חתימה כזאת רק לארנק שהחנות יכולה להציע.
+**Shop Pay לא הופיע.**
+
+### הפתרון שנבנה
+
+`sections/df-trust.liquid` → 7,045 בתים · md5 `df27fd3bd46cf986f014125853417d58`.
+
+השורה מעדיפה את `shop.enabled_payment_types`, ונופלת לרשימה ידנית
+רק כשזו ריקה — בדיוק המצב כאן. **האומנות נשארת של שופיפיי**, דרך
+`payment_type_svg_tag`: אין כאן סימן מסחרי מצויר ביד.
+
+**אומת ב-DOM, דסקטופ ומובייל:** `payIcons: 3` —
+**Apple Pay · Google Pay · PayPal**, לפי `<title>` שבתוך ה-SVG.
+
+### שתי הערות
+
+1. **PayPal זמין ולא הזכרת אותו.** הוא ברשימה כרגע. אם אינך רוצה
+   אותו — מחיקה של מילה אחת בעורך התמה.
+2. **ארנקים תלויי מכשיר.** Apple Pay מוצג רק ל-Safari/אפל,
+   Google Pay רק לכרום עם כרטיס שמור. הלוגו נכון ברמת החנות, אבל
+   לא כל קונה יראה את שניהם בקופה.
+3. **מותגי הכרטיס עדיין לא ידועים** (Visa / Mastercard / ישראכרט).
+   הקופה לא חושפת אותם ו-Admin API מחזיר `paymentDetails: null`.
+   לא נוספו.
