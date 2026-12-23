@@ -1,7 +1,7 @@
 # Product Marketing Context — DOFEK
 
-**Document version:** 3.5
-**Last updated:** 2026-12-17
+**Document version:** 3.6
+**Last updated:** 2026-12-23
 **Market:** Israel, Hebrew-speaking, RTL
 **Store:** dofek.shop (Shopify, `rgu1ui-ta.myshopify.com`)
 
@@ -132,6 +132,14 @@ currently the lead message anywhere.**
 ---
 
 ## 5. Competitive Landscape
+
+**Direct dial-sleeve sellers advertising in Israel (Meta Ad Library + product
+pages, 23.12.2026).** This supersedes "one search found none" below.
+יציב+ 189₪ / pair 299₪ · Solix pair 249.90₪ · Medivex 149.90₪ / pair 249.90₪ ·
+Jerasis 179.95₪ / pair 249.95₪. Full detail:
+`variants/dofek/ads/concepts/2026-12-23-five/README.md`.
+**Open:** three of the four sell the sleeve per leg side (left/right) while our
+page says it fits either knee. Confirm with the supplier.
 
 **Direct:** Israeli pharmacy chains (Super-Pharm, Be), orthopaedic supply shops,
 Israeli marketplaces (Zap, ksp), AliExpress/Temu equivalents at a fraction of
@@ -932,6 +940,8 @@ disclaimer «המידות הן טווחי התאמה של היצרן, לא המ�
 ---
 
 ## Changelog
+
+- **v3.6 · 23.12.2026** — ארבעה מתחרים ישראלים ישירים עם חוגה נוספו לסעיף 5, כולל מחירים.
 
 - **v3.5 · 17.12.2026** — **המכירה הראשונה שנשארה.** (1) **הזמנה `#1002`**, 17.12
   ב-13:02 שעון ישראל: **360₪, שתי יחידות**, שחור / M, ראש העין, `PAID`
