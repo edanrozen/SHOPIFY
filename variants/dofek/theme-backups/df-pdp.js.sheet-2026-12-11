@@ -1,0 +1,368 @@
+/* DOFEK, the product page's behaviour.
+ *
+ * Four jobs, in one file, with no dependency on the theme's own scripts:
+ * the gallery, the lightbox, the option pickers and the add to cart.
+ *
+ * Everything here is an enhancement. The page it runs on is already a
+ * working product page: the first photograph is visible, the <select>
+ * carries every variant, and the form posts to /cart/add on its own. If
+ * this file fails to load, nothing below breaks, it just stops being nice.
+ */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('.dp');
+  if (!root) return;
+
+  var $ = function (sel, el) { return (el || root).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
+
+  /* ---------------------------------------------------------- gallery */
+  var frames = $$('.dp__frame');
+  var thumbs = $$('[data-dp-thumb]');
+
+  function show(i) {
+    frames.forEach(function (f, n) {
+      if (n === i) { f.setAttribute('data-on', ''); } else { f.removeAttribute('data-on'); }
+    });
+    thumbs.forEach(function (t, n) { t.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+  }
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () { show(Number(t.getAttribute('data-dp-thumb'))); });
+  });
+
+  /* --------------------------------------------------------- lightbox */
+  var box = null;
+  function closeBox() {
+    if (!box) return;
+    box.removeAttribute('open');
+    document.documentElement.style.overflow = '';
+  }
+  function lightbox(src, alt) {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'dp-lb';
+      box.innerHTML = '<button type="button" class="dp-lb__x" aria-label="סגירה">×</button><img alt="">';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.classList.contains('dp-lb__x')) closeBox();
+      });
+    }
+    var img = box.querySelector('img');
+    img.src = src;
+    img.alt = alt || '';
+    box.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+  frames.forEach(function (f) {
+    var img = f.querySelector('img');
+    if (!img) return;
+    img.addEventListener('click', function () { lightbox(img.getAttribute('data-full') || img.src, img.alt); });
+  });
+
+  /* ---------------------------------------------------------- pickers */
+  var form = $('form');
+  var select = $('[data-dp-select]');
+  var fallback = $('[data-dp-fallback]');
+  var pickers = $('[data-dp-pickers]');
+  var priceEl = $('[data-dp-price]');
+  var atc = $('[data-dp-atc]');
+  var qty = $('[data-dp-qtyin]');
+  var barPrice = document.querySelector('[data-dp-barprice]');
+  var barVariant = document.querySelector('[data-dp-barvariant]');
+
+  var data = [];
+  try { data = JSON.parse($('[data-dp-variants]').textContent); } catch (e) { data = []; }
+
+  if (select && pickers && data.length) {
+    fallback.hidden = true;
+    pickers.hidden = false;
+
+    var groups = $$('[data-dp-opt]', pickers);
+
+    var chosen = function () {
+      return groups.map(function (fs) {
+        var hit = fs.querySelector('input:checked');
+        return hit ? hit.value : null;
+      });
+    };
+
+    /* Is there a live variant whose option `i` is `value`, given the picks
+       in the groups to its LEFT only?
+
+       The "to its left" is the whole trick, and it was a bug before it was a
+       rule. Constraining every group by every other group reads as symmetric
+       and fair, and it traps people: the grounding shoe comes in 47 only in
+       black, so a shopper who picked 47 and then wanted the white pair found
+       the white swatch disabled, with no way back except to guess that the
+       size was the thing blocking them. Now the first group is never
+       constrained, each later group narrows against the ones before it, and
+       `repair` moves the later picks when an earlier one changes under
+       them. */
+    var liveWith = function (i, value, picked) {
+      return data.some(function (v) {
+        if (!v.a || v.o[i] !== value) return false;
+        for (var n = 0; n < i; n++) {
+          if (picked[n] !== null && v.o[n] !== picked[n]) return false;
+        }
+        return true;
+      });
+    };
+
+    /* A combination that does not exist is struck through rather than
+       removed. A size that vanishes when a colour is picked reads as a
+       broken page; a struck-through size reads as a size that is gone. */
+    var mark = function () {
+      var picked = chosen();
+      groups.forEach(function (fs, i) {
+        $$('input[type=radio]', fs).forEach(function (r) {
+          var ok = liveWith(i, r.value, picked);
+          r.disabled = !ok;
+          var face = r.nextElementSibling;
+          if (face && face.classList.contains('dp__size')) face.classList.toggle('dp__size--out', !ok);
+        });
+      });
+    };
+
+    /* After a pick, the groups to its right may point at a combination that
+       no longer exists. Move each of them to its first live value rather
+       than leaving the form on a variant that cannot be bought. */
+    var repair = function () {
+      var picked = chosen();
+      for (var i = 0; i < groups.length; i++) {
+        if (picked[i] !== null && liveWith(i, picked[i], picked)) continue;
+        var radios = $$('input[type=radio]', groups[i]);
+        for (var k = 0; k < radios.length; k++) {
+          if (!liveWith(i, radios[k].value, picked)) continue;
+          radios[k].checked = true;
+          picked[i] = radios[k].value;
+          break;
+        }
+      }
+    };
+
+    var sync = function () {
+      repair();
+      var picked = chosen();
+      var hit = null;
+      for (var i = 0; i < data.length; i++) {
+        var match = true;
+        for (var n = 0; n < picked.length; n++) {
+          if (data[i].o[n] !== picked[n]) { match = false; break; }
+        }
+        if (match) { hit = data[i]; break; }
+      }
+      if (hit) {
+        select.value = String(hit.id);
+        if (priceEl) priceEl.textContent = hit.p;
+        if (barPrice) barPrice.textContent = hit.p;
+        if (barVariant) barVariant.textContent = hit.t;
+        if (atc) {
+          atc.disabled = !hit.a;
+          atc.textContent = hit.a ? atc.getAttribute('data-label') : 'אזל מהמלאי';
+        }
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('variant', String(hit.id));
+          window.history.replaceState({}, '', url);
+        } catch (e) { /* a replaceState that fails costs the page nothing */ }
+      }
+      mark();
+    };
+
+    if (atc) atc.setAttribute('data-label', atc.textContent.trim());
+    $$('input[type=radio]', pickers).forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  }
+
+  /* --------------------------------------------------------- quantity */
+  $$('[data-dp-qty]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!qty) return;
+      var n = parseInt(qty.value, 10);
+      if (isNaN(n)) n = 1;
+      qty.value = Math.max(1, n + Number(b.getAttribute('data-dp-qty')));
+    });
+  });
+
+  /* ------------------------------------------------------- add to cart
+     The form still posts on its own if anything at all goes wrong: a
+     network failure, a cart rule, an app that rejects the line. The AJAX
+     path is taken only when the server answers 2xx. */
+  var done = $('[data-dp-done]');
+  if (form && window.fetch && select) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var label = atc ? atc.textContent : '';
+      if (atc) { atc.disabled = true; atc.textContent = 'מוסיף…'; }
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(select.value), quantity: Number(qty ? qty.value : 1) || 1 }] })
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+        .then(function (added) {
+          if (atc) { atc.disabled = false; atc.textContent = label; }
+          if (done) done.setAttribute('data-on', '');
+          refreshCount();
+          openSheet(added);
+        })
+        .catch(function () {
+          if (atc) { atc.disabled = false; atc.textContent = label; }
+          form.submit();
+        });
+    });
+  }
+
+
+  /* ------------------------------------------------- the "added" sheet
+     What happens the moment a line reaches the cart.
+
+     This page used to do nothing visible at all: the shopper tapped, a
+     small line of text appeared, and the cart was somewhere else on the
+     page. Between 30.11 and 10.12 that produced 15 carts and zero
+     checkouts. The first fix sent them straight to /checkout, which
+     worked, but it also took the decision away: no second item, no size
+     change, no second look at the photographs.
+
+     So the page asks. Two answers, both one tap away, and the question
+     itself confirms the thing the shopper just did. */
+
+  var sheet = null;
+  var lastFocus = null;
+
+  var SHEET_CSS = [
+    '.dp-sheet{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}',
+    '.dp-sheet[data-on]{display:flex}',
+    '.dp-sheet__veil{position:absolute;inset:0;background:rgba(11,23,37,.55)}',
+    '.dp-sheet__card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:18px;padding:24px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.3);text-align:right;animation:dpSheetIn .18s ease-out}',
+    '@keyframes dpSheetIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
+    '.dp-sheet__x{position:absolute;inset-inline-start:10px;top:8px;border:0;background:none;font-size:26px;line-height:1;color:#0B1725;opacity:.4;cursor:pointer;padding:6px}',
+    '.dp-sheet__tick{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:8px;margin:0 0 12px;font-weight:700;font-size:17px;color:#0B1725}',
+    '.dp-sheet__tick i{width:22px;height:22px;border-radius:50%;background:#1a8f3c;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;flex:0 0 auto}',
+    '.dp-sheet__ttl{margin:0 0 2px;font-size:15px;font-weight:600;color:#0B1725;line-height:1.35}',
+    '.dp-sheet__var{margin:0 0 14px;font-size:13px;color:#5b6773}',
+    '.dp-sheet__sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e8e3da;padding-top:12px;margin-bottom:16px;font-size:14px;color:#0B1725}',
+    '.dp-sheet__sum b{font-size:17px}',
+    '.dp-sheet__go{display:block;border:0;border-radius:999px;background:#FB911B;color:#0B1725;font-weight:800;font-size:17px;padding:15px 14px;text-align:center;text-decoration:none;cursor:pointer}',
+    '.dp-sheet__go:focus-visible{outline:3px solid #0B1725;outline-offset:2px}',
+    '.dp-sheet__more{display:block;width:100%;margin-top:6px;border:0;background:none;color:#0B1725;opacity:.75;font-size:15px;padding:12px;cursor:pointer;text-decoration:underline}',
+    '@media(max-width:520px){.dp-sheet{align-items:flex-end;padding:0}.dp-sheet__card{max-width:none;border-radius:18px 18px 0 0;padding-bottom:22px}}'
+  ].join('');
+
+  function money(cents) {
+    try {
+      return new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS' }).format(cents / 100);
+    } catch (e) {
+      return '₪' + (Math.round(cents) / 100).toFixed(2);
+    }
+  }
+
+  function refreshCount() {
+    fetch('/cart.js', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (cart) {
+        var sel = '[data-cart-count], .cart-count, .header__cart-count, .cart-bubble__text';
+        document.querySelectorAll(sel).forEach(function (el) { el.textContent = cart.item_count; });
+        var t = sheet && sheet.querySelector('[data-dp-sheet-total]');
+        if (t) t.textContent = money(cart.total_price);
+      })
+      .catch(function () {});
+  }
+
+  function closeSheet() {
+    if (!sheet || !sheet.hasAttribute('data-on')) return;
+    sheet.removeAttribute('data-on');
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  function buildSheet() {
+    if (sheet) return sheet;
+    var st = document.createElement('style');
+    st.textContent = SHEET_CSS;
+    document.head.appendChild(st);
+    sheet = document.createElement('div');
+    sheet.className = 'dp-sheet';
+    sheet.setAttribute('dir', 'rtl');
+    sheet.innerHTML =
+      '<div class="dp-sheet__veil" data-dp-close></div>' +
+      '<div class="dp-sheet__card" role="dialog" aria-modal="true" aria-label="המוצר נוסף לסל">' +
+        '<button type="button" class="dp-sheet__x" data-dp-close aria-label="סגירה">×</button>' +
+        '<p class="dp-sheet__tick"><i>✓</i><span>נוסף לסל</span></p>' +
+        '<p class="dp-sheet__ttl" data-dp-sheet-title></p>' +
+        '<p class="dp-sheet__var" data-dp-sheet-var></p>' +
+        '<div class="dp-sheet__sum"><span>סך הכל בסל</span><b data-dp-sheet-total>…</b></div>' +
+        '<a class="dp-sheet__go" href="/checkout">מעבר לתשלום</a>' +
+        '<button type="button" class="dp-sheet__more" data-dp-close>המשך בקנייה</button>' +
+      '</div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== sheet) {
+        if (el.hasAttribute && el.hasAttribute('data-dp-close')) { closeSheet(); return; }
+        el = el.parentNode;
+      }
+      if (e.target === sheet) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    return sheet;
+  }
+
+  /* `added` is the body of /cart/add.js: { items: [ line, ... ] }. Older
+     carts answer with the line itself, so take whichever shape arrives. */
+  function openSheet(added) {
+    var line = added && added.items && added.items.length ? added.items[0] : added;
+    var s = buildSheet();
+    lastFocus = document.activeElement;
+    var t = s.querySelector('[data-dp-sheet-title]');
+    var v = s.querySelector('[data-dp-sheet-var]');
+    if (t) t.textContent = (line && (line.product_title || line.title)) || '';
+    if (v) {
+      var bits = [];
+      if (line && line.variant_title) bits.push(line.variant_title);
+      if (line && line.quantity > 1) bits.push('כמות: ' + line.quantity);
+      v.textContent = bits.join(' · ');
+      v.hidden = !bits.length;
+    }
+    s.setAttribute('data-on', '');
+    document.documentElement.style.overflow = 'hidden';
+    var go = s.querySelector('.dp-sheet__go');
+    if (go) { try { go.focus(); } catch (e) {} }
+  }
+
+  /* ------------------------------------------------- the standing bar
+     Measured on scroll rather than observed.
+
+     An IntersectionObserver fires when an element crosses the viewport
+     edge, and one scroll can skip the crossing entirely: jump from the top
+     of this page to 2000px and the button goes from below the fold to
+     above it without ever being inside, so `isIntersecting` never changes
+     and the callback never runs. The bar then stays hidden for the rest of
+     the page. A rect read behind requestAnimationFrame has no such hole
+     and costs one measurement a frame while the finger is moving. */
+  var bar = document.querySelector('[data-dp-bar]');
+  var watch = $('.dp__buyrow') || $('.dp__buy');
+  if (bar && watch) {
+    var queued = false;
+    var paint = function () {
+      queued = false;
+      var on = watch.getBoundingClientRect().bottom < 0;
+      if (on === (bar.classList.contains('is-on'))) return;
+      bar.classList.toggle('is-on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      var b = bar.querySelector('button');
+      if (b) b.tabIndex = on ? 0 : -1;
+    };
+    var queue = function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
+  }
+})();

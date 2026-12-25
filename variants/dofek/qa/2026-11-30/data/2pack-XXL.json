@@ -1,0 +1,353 @@
+{
+  "status": 200,
+  "dealBars": [
+    {
+      "cls": "kaching-bundles__bars",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪ צבעמידה שחור לבן M L XL XXL DOFEK ח",
+      "docY": 1125,
+      "h": 584
+    },
+    {
+      "cls": "kaching-bundles__bar kaching-bundles__bar--selected",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪ צבעמידה שחור לבן M L XL XXL",
+      "docY": 1130,
+      "h": 201
+    },
+    {
+      "cls": "kaching-bundles__bar-container",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪ צבעמידה שחור לבן M L XL XXL",
+      "docY": 1130,
+      "h": 201
+    },
+    {
+      "cls": "kaching-bundles__bar-wrapper",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪ צבעמידה שחור לבן M L XL XXL",
+      "docY": 1130,
+      "h": 201
+    },
+    {
+      "cls": "kaching-bundles__bar-main",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪",
+      "docY": 1140,
+      "h": 114
+    },
+    {
+      "cls": "kaching-bundles__bar-image",
+      "txt": "",
+      "docY": 1147,
+      "h": 100
+    },
+    {
+      "cls": "kaching-bundles__bar-content",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה 180.00 ₪ 199.99 ₪",
+      "docY": 1140,
+      "h": 114
+    },
+    {
+      "cls": "kaching-bundles__bar-content-left",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה",
+      "docY": 1140,
+      "h": 114
+    },
+    {
+      "cls": "kaching-bundles__bar-first-line",
+      "txt": "מגן הברך של DOFEK מבצע בלאק פריידי על כל החנות 10 % הנחה",
+      "docY": 1140,
+      "h": 114
+    },
+    {
+      "cls": "kaching-bundles__bar-title",
+      "txt": "מגן הברך של DOFEK",
+      "docY": 1140,
+      "h": 56
+    },
+    {
+      "cls": "kaching-bundles__bar-label",
+      "txt": "מבצע בלאק פריידי על כל החנות 10 % הנחה",
+      "docY": 1196,
+      "h": 58
+    },
+    {
+      "cls": "kaching-bundles__bar-pricing",
+      "txt": "180.00 ₪ 199.99 ₪",
+      "docY": 1173,
+      "h": 48
+    },
+    {
+      "cls": "kaching-bundles__bar-price",
+      "txt": "180.00 ₪",
+      "docY": 1173,
+      "h": 28
+    },
+    {
+      "cls": "kaching-bundles__bar-full-price",
+      "txt": "199.99 ₪",
+      "docY": 1201,
+      "h": 20
+    },
+    {
+      "cls": "kaching-bundles__bar-variants",
+      "txt": "צבעמידה שחור לבן M L XL XXL",
+      "docY": 1254,
+      "h": 67
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-names",
+      "txt": "צבעמידה",
+      "docY": 1257,
+      "h": 17
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-selector-wrapper",
+      "txt": "שחור לבן M L XL XXL",
+      "docY": 1277,
+      "h": 44
+    },
+    {
+      "cls": "kaching-bundles__bar-variant",
+      "txt": "שחור לבן M L XL XXL",
+      "docY": 1282,
+      "h": 39
+    },
+    {
+      "cls": "kaching-bundles__bar-variant__content",
+      "txt": "שחור לבן M L XL XXL",
+      "docY": 1282,
+      "h": 39
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-image",
+      "txt": "",
+      "docY": 1282,
+      "h": 39
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-main",
+      "txt": "שחור לבן M L XL XXL",
+      "docY": 1282,
+      "h": 38
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-selects",
+      "txt": "שחור לבן M L XL XXL",
+      "docY": 1282,
+      "h": 36
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-select kaching-bundles-option",
+      "txt": "שחור לבן",
+      "docY": 1282,
+      "h": 36
+    },
+    {
+      "cls": "kaching-bundles__bar-variant-select kaching-bundles-option",
+      "txt": "M L XL XXL",
+      "docY": 1282,
+      "h": 36
+    },
+    {
+      "cls": "kaching-bundles__bar",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים 259.99 ₪ 399.98 ₪ תומך ברך DOFEK – תמיכה ויציבו",
+      "docY": 1341,
+      "h": 363
+    },
+    {
+      "cls": "kaching-bundles__bar-container",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים 259.99 ₪ 399.98 ₪ תומך ברך DOFEK – תמיכה ויציבו",
+      "docY": 1341,
+      "h": 363
+    },
+    {
+      "cls": "kaching-bundles__bar-wrapper",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים 259.99 ₪ 399.98 ₪ תומך ברך DOFEK – תמיכה ויציבו",
+      "docY": 1341,
+      "h": 280
+    },
+    {
+      "cls": "kaching-bundles__bar-main",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים 259.99 ₪ 399.98 ₪",
+      "docY": 1351,
+      "h": 104
+    },
+    {
+      "cls": "kaching-bundles__bar-radio",
+      "txt": "",
+      "docY": 1393,
+      "h": 20
+    },
+    {
+      "cls": "kaching-bundles__bar-content",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים 259.99 ₪ 399.98 ₪",
+      "docY": 1351,
+      "h": 104
+    },
+    {
+      "cls": "kaching-bundles__bar-content-left",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק 139.99 ₪ קניה זאת אתם חוסכים",
+      "docY": 1351,
+      "h": 104
+    },
+    {
+      "cls": "kaching-bundles__bar-first-line",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק",
+      "docY": 1351,
+      "h": 84
+    },
+    {
+      "cls": "kaching-bundles__bar-title",
+      "txt": "DOFEK חבילת מפסיקים לסבול של דופק",
+      "docY": 1351,
+      "h": 84
+    },
+    {
+      "cls": "kaching-bundles__bar-subtitle",
+      "txt": "139.99 ₪ קניה זאת אתם חוסכים",
+      "docY": 1435,
+      "h": 20
+    },
+    {
+      "cls": "kaching-bundles__bar-pricing",
+      "txt": "259.99 ₪ 399.98 ₪",
+      "docY": 1379,
+      "h": 48
+    },
+    {
+      "cls": "kaching-bundles__bar-price",
+      "txt": "259.99 ₪",
+      "docY": 1379,
+      "h": 28
+    },
+    {
+      "cls": "kaching-bundles__bar-full-price",
+      "txt": "399.98 ₪",
+      "docY": 1407,
+      "h": 20
+    }
+  ],
+  "clickedBarIdx": 1,
+  "selects": [
+    {
+      "i": 0,
+      "opts": [
+        "שחור",
+        "לבן"
+      ],
+      "value": "שחור"
+    },
+    {
+      "i": 1,
+      "opts": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "value": "XXL"
+    },
+    {
+      "i": 2,
+      "opts": [
+        "שחור",
+        "לבן"
+      ],
+      "value": "שחור"
+    },
+    {
+      "i": 3,
+      "opts": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "value": "XXL"
+    },
+    {
+      "i": 4,
+      "opts": [
+        "שחור",
+        "לבן"
+      ],
+      "value": "שחור"
+    },
+    {
+      "i": 5,
+      "opts": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "value": "XXL"
+    },
+    {
+      "i": 6,
+      "opts": [
+        "לבן",
+        "שחור"
+      ],
+      "value": "לבן"
+    }
+  ],
+  "selectsAfter": [
+    "שחור",
+    "XXL",
+    "שחור",
+    "XXL",
+    "שחור",
+    "XXL",
+    "לבן"
+  ],
+  "kachingText": " { \"id\": 15449665404980, \"handle\": \"מגן-ברך-dofek-תמיכה-ויציבות-בכל-צעד\", \"url\": \"\\/products\\/%D7%9E%D7%92%D7%9F-%D7%91%D7%A8%D7%9A-dofek-%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%95%D7%99%D7%A6%D7%99%D7%91%D7%95%D7%AA-%D7%91%D7%9B%D7%9C-%D7%A6%D7%A2%D7%93\", \"availableForSale\": true, \"title\": \"תומך ברך DOFEK – תמיכה ויציבות בכל צעד\", \"image\": \"\\/\\/dofek.shop\\/cdn\\/shop\\/files\\/6188BB48-D1E2-4DCA-8F6D-A2605BA011C6.png?height=200\\u0026v=1793736264\", \"collectionIds\": [320556204084,513305804852], \"options\"",
+  "atcState": {
+    "docY": 1894,
+    "h": 54,
+    "disp": "flex",
+    "vis": "visible",
+    "op": "1",
+    "disabled": false,
+    "txt": "הוספה לסל"
+  },
+  "cart": {
+    "count": 3,
+    "total": 25999,
+    "items": [
+      {
+        "t": "תומך ברך DOFEK – תמיכה ויציבות בכל צעד - שחור / XXL",
+        "vid": 67897881788468,
+        "vt": "שחור / XXL",
+        "q": 1,
+        "price": 19999,
+        "line": 18000
+      },
+      {
+        "t": "תומך ברך DOFEK – תמיכה ויציבות בכל צעד - שחור / XXL",
+        "vid": 67897881788468,
+        "vt": "שחור / XXL",
+        "q": 1,
+        "price": 19999,
+        "line": 7999
+      },
+      {
+        "t": "גרבי במבוק לעבודה – נוחות ורכות לאורך כל היום - לבן",
+        "vid": 67897916981300,
+        "vt": "לבן",
+        "q": 1,
+        "price": 5999,
+        "line": 0
+      }
+    ]
+  },
+  "posts": [
+    {
+      "url": "https://dofek.shop/cart/add.js",
+      "post": "{\"items\":[{\"id\":67897881788468,\"quantity\":1,\"properties\":{\"__kaching_bundles\":\"{\\\"id\\\":\\\"8zi4\\\",\\\"deal\\\":\\\"fkz8\\\",\\\"bar\\\":\\\"AUUU\\\",\\\"v\\\":\\\"a940094c-8799-44f0-96a1-18cd6c23c486\\\",\\\"bundleProduct\\\":\\\"yzNe\\\"}\"}},{\"id\":67897881788468,\"quantity\":1,\"properties\":{\"__kaching_bundles\":\"{\\\"deal\\\":\\\"fkz8\\\",\\\"pp\\\":15449665404980,\\\"main\\\":true,\\\"v\\\":\\\"a940094c-8799-44f0-96a1-18cd6c23c486\\\",\\\"id\\\":\\\"8zi4\\\",\\\"bar\\\":\\\"AUUU\\\"}\"}},{\"id\":67897916981300,\"quantity\":1,\"properties\":{\"__kaching_bundles\":\"{\\\"id\\\":\\\"8zi4\\\",\\\"deal\\\":\\\"fkz8\\\",\\\"v\\\":\\\"a940094c-8799-44f0-96a1-18cd6c23c486\\\",\\\"gift\\\":\\\"_Jce\\\"}\"},\"parent_id\":67897881788468}]}"
+    }
+  ],
+  "console": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "pageerror: Failed to fetch",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Required ref \"cartBubbleCount\" not found in component cart-icon"
+  ]
+}
