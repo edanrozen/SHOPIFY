@@ -11,23 +11,38 @@
     var END = 1798754400000, calm = matchMedia('(prefers-reduced-motion: reduce)'), done = Date.now() >= END;
     function still() { return calm.matches || window.dfaStill; }
     function two(n) { return (n < 10 ? '0' : '') + n; }
+    /* A phone's clock can be minutes off. The shop's server says what time it
+       is, and the difference is added to every reading. */
+    var skew = 0;
+    function now() { return Date.now() + skew; }
     var dials = [].map.call(document.querySelectorAll('[data-nyd]'), function (el) {
-      return { el: el, big: el.querySelector('[data-nyd-big]'), sub: el.querySelector('[data-nyd-sub]'), knob: el.querySelector('[data-nyd-knob]'), ticks: el.querySelectorAll('.nyd__ticks path') };
+      function q(k) { return el.querySelector('[data-nyd-' + k + ']'); }
+      return { el: el, d: q('d'), dl: q('dl'), h: q('h'), m: q('m'), s: q('s'), sl: q('sl'), knob: q('knob'), ticks: el.querySelectorAll('.nyd__ticks path') };
     });
     function tick() {
-      var left = Math.max(0, Math.floor((END - Date.now()) / 1000));
-      var d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, s = left % 60;
-      var clock = two(h) + ':' + two(m) + ':' + two(s);
+      var left = Math.max(0, Math.ceil((END - now()) / 1000));
+      var d = Math.floor(left / 86400), s = left % 60;
       dials.forEach(function (x) {
-        if (!left) { x.big.textContent = '2027'; x.sub.textContent = 'שנה טובה'; x.el.setAttribute('aria-label', 'שנה אזרחית טובה'); }
-        else if (d) { x.big.textContent = d === 1 ? 'יום אחד' : d === 2 ? 'יומיים' : d + ' ימים'; x.sub.textContent = clock; }
-        else { x.big.textContent = clock; x.sub.textContent = 'עד 2027'; }
+        x.d.textContent = d; x.dl.textContent = d === 1 ? 'יום' : 'ימים';
+        x.h.textContent = two(Math.floor(left / 3600) % 24);
+        x.m.textContent = two(Math.floor(left / 60) % 60);
+        x.s.textContent = left ? two(s) : '2027';
+        x.sl.textContent = left ? 'שניות' : 'שנה טובה';
+        x.el.classList.toggle('is-midnight', !left);
         for (var i = 0; i < x.ticks.length; i++) x.ticks[i].classList.toggle('is-lit', !left || i < 60 - s);
         if (!still()) x.knob.style.transform = 'rotate(' + (60 - s) * 6 + 'deg)';
       });
       if (!left && !done) { done = true; burst(); }
+      if (left) setTimeout(tick, 1000 - ((now() % 1000) + 1000) % 1000 + 15);
     }
-    if (dials.length) { tick(); setInterval(tick, 1000); }
+    if (dials.length) {
+      tick();
+      var sent = Date.now();
+      fetch('/cart.js', { cache: 'no-store' }).then(function (r) {
+        var t = Date.parse(r.headers.get('date')), got = Date.now();
+        if (t && Math.abs(t + 500 - (sent + got) / 2) > 2500) skew = t + 500 - (sent + got) / 2;
+      }).catch(function () {});
+    }
 
     function burst() {
       if (still() || document.hidden) return;

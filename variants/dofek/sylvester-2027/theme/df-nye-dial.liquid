@@ -1,34 +1,46 @@
 {%- doc -%}
-  The countdown dial. Midnight is fixed to Israel time (1798754400), so a
-  phone set to another zone still counts to the same moment.
-
-  @param {boolean} [small] - The slim version for the product page.
+  The countdown to midnight, Israel time (1798754400): days, hours and
+  minutes in figures, and the brace's own dial as the seconds hand. The knob
+  turns one notch a second and a tick lights with it.
 {%- enddoc -%}
-<div class="nyd{% if small %} nyd--small{% endif %}" data-nyd role="timer" aria-label="הזמן שנשאר עד 2027">
-  <svg class="nyd__ring" viewBox="0 0 200 200" aria-hidden="true">
-    <g class="nyd__ticks">
-      {%- for i in (0..59) -%}{%- assign a = i | times: 6 -%}<path d="M100 5v{% assign five = i | modulo: 5 %}{% if five == 0 %}13{% else %}8{% endif %}" transform="rotate({{ a }} 100 100)"/>{%- endfor -%}
-    </g>
-    <g class="nyd__knob" data-nyd-knob>
-      <circle cx="100" cy="100" r="74" fill="none" stroke="#D9D4CB" stroke-width="7" stroke-dasharray="4 3.75"/>
-      <circle cx="100" cy="100" r="71" fill="#F8F5EF"/>
-      <path class="nyd__arrow" d="M45 84a57 57 0 0 1 78-36m-1-9 5 11-12 3M155 116a57 57 0 0 1-78 36m1 9-5-11 12-3"/>
-    </g>
-  </svg>
-  <span class="nyd__face"><b data-nyd-big></b><i data-nyd-sub></i></span>
+<div class="nyd" data-nyd role="timer" aria-label="הזמן שנשאר עד 2027">
+  <span class="nyd__u"><b data-nyd-d>–</b><i data-nyd-dl>ימים</i></span>
+  <span class="nyd__u"><b data-nyd-h>–</b><i>שעות</i></span>
+  <span class="nyd__u"><b data-nyd-m>–</b><i>דקות</i></span>
+  <span class="nyd__dial">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <g class="nyd__ticks">
+        {%- for i in (0..59) -%}{%- assign a = i | times: 6 -%}{%- assign five = i | modulo: 5 -%}<path d="M100 4v{% if five == 0 %}15{% else %}9{% endif %}" transform="rotate({{ a }} 100 100)"/>{%- endfor -%}
+      </g>
+      <g class="nyd__knob" data-nyd-knob>
+        <circle cx="100" cy="100" r="73" fill="none" stroke="#D9D4CB" stroke-width="7" stroke-dasharray="4 3.75"/>
+        <circle cx="100" cy="100" r="70" fill="#F8F5EF"/>
+        <path class="nyd__arrow" d="M45 84a57 57 0 0 1 78-36m-1-9 5 11-12 3M155 116a57 57 0 0 1-78 36m1 9-5-11 12-3"/>
+      </g>
+    </svg>
+    <span class="nyd__face"><b data-nyd-s>–</b><i data-nyd-sl>שניות</i></span>
+  </span>
 </div>
-{%- unless small -%}
 <style>
-  .nyd { position:relative; width:196px; aspect-ratio:1; flex:none; }
-  .nyd__ring { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 8px 22px rgba(0,0,0,.45)); }
-  .nyd__ticks path { stroke:#6F7480; stroke-width:2.6; stroke-linecap:round; }
+  .nyd { --d:148px; --n:3.1rem; --l:1.05rem; display:flex; align-items:center; gap:calc(var(--d) * .13); color:#F8F1E7; line-height:1; }
+  .nyd b { display:block; font-weight:800; font-variant-numeric:tabular-nums; }
+  .nyd i { display:block; font-style:normal; font-weight:600; font-size:var(--l); }
+  .nyd__u { min-width:calc(var(--n) * 1.25); text-align:center; }
+  .nyd__u b { font-size:var(--n); }
+  .nyd__u i { margin-top:6px; }
+  .nyd__dial { position:relative; flex:none; width:var(--d); aspect-ratio:1; }
+  .nyd__dial svg { display:block; width:100%; height:100%; overflow:visible; }
+  .nyd__ticks path { stroke:#6F7480; stroke-width:3; stroke-linecap:round; }
   .nyd__ticks path.is-lit { stroke:#F2C35B; }
   .nyd__knob { transform-origin:100px 100px; transition:transform .28s cubic-bezier(.16,1,.3,1); }
-  .nyd__arrow { fill:none; stroke:#0B1725; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; opacity:.85; }
-  .nyd__face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#0B1725; line-height:1; text-align:center; }
-  .nyd__face b { font-size:1.85rem; font-weight:800; font-variant-numeric:tabular-nums; }
-  .nyd__face i { font-style:normal; font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; }
-  @media (max-width:1023px) { .nyd:not(.nyd--small) { width:164px; } .nyd:not(.nyd--small) .nyd__face b { font-size:1.5rem; } .nyd:not(.nyd--small) .nyd__face i { font-size:.95rem; } }
+  .nyd__arrow { fill:none; stroke:#0B1725; stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+  .nyd__face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#0B1725; }
+  .nyd__face b { font-size:calc(var(--d) * .25); }
+  .nyd__face i { font-size:calc(var(--d) * .115); }
+  .nyd.is-midnight .nyd__u { display:none; }
+  @media (max-width:1023px) { .nyh .nyd { --d:128px; --n:2.7rem; --l:1rem; } }
+  @media (max-width:359px) { .nyh .nyd { --d:108px; --n:2.2rem; } }
   @media (prefers-reduced-motion:reduce) { .nyd__knob { transition:none; } }
+  /* High contrast turns page text white; the dial stays light, so its own text stays black. */
+  html.dfa-contrast .nyd .nyd__face :is(b, i) { color:#000 !important; }
 </style>
-{%- endunless -%}

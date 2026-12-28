@@ -9,25 +9,18 @@
 {%- if nye_now < 1798927200 -%}
   {%- if st.layout == 'slim' -%}
     <aside class="nyb" dir="rtl" aria-label="ספירה לאחור לשנה החדשה">
-      {%- render 'df-nye-dial', small: true -%}
-      <p>{{ st.heading }}<span>{{ st.text }}</span></p>
+      <p>{{ st.heading }}</p>
+      {%- render 'df-nye-dial' -%}
     </aside>
     <style>
       .nyb { display:flex; align-items:center; justify-content:center; gap:14px; padding:6px 16px; background:#03101F; color:#F8F1E7; }
+      .nyb { flex-wrap:nowrap; }
       .nyb p { margin:0; font-size:1.2rem; font-weight:800; line-height:1.2; }
-      .nyb span { display:block; margin-top:3px; font-size:1rem; font-weight:500; }
-      .nyb .nyd { position:relative; width:84px; aspect-ratio:1; flex:none; }
-      .nyb .nyd__ring { width:100%; height:100%; display:block; }
-      .nyb .nyd__ticks path { stroke:#6F7480; stroke-width:3; stroke-linecap:round; }
-      .nyb .nyd__ticks path.is-lit { stroke:#F2C35B; }
-      .nyb .nyd__knob { transform-origin:100px 100px; transition:transform .28s cubic-bezier(.16,1,.3,1); }
-  /* High contrast turns page text white; the dial face stays light, so its text stays black. */
-  html.dfa-contrast .nyd .nyd__face :is(b, i) { color:#000 !important; }
+      .nyb .nyd { --d:68px; --n:1.45rem; --l:.8rem; gap:9px; }
+      .nyb .nyd__u i { margin-top:3px; }
+      .nyb .nyd__face b { font-size:1.15rem; }
+      .nyb .nyd__face i { font-size:.68rem; }
       .nyb .nyd__arrow { display:none; }
-      .nyb .nyd__face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; margin:0; color:#0B1725; line-height:1; }
-      .nyb .nyd__face b { font-size:.85rem; font-weight:800; font-variant-numeric:tabular-nums; }
-      .nyb .nyd__face i { font-style:normal; font-size:.72rem; font-weight:600; font-variant-numeric:tabular-nums; }
-      @media (prefers-reduced-motion:reduce) { .nyb .nyd__knob { transition:none; } }
     </style>
   {%- else -%}
     <section class="nyp" dir="rtl">
