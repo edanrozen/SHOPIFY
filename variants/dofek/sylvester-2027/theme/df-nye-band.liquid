@@ -8,6 +8,7 @@
 {%- assign st = section.settings -%}
 {%- if nye_now < 1798927200 -%}
   {%- if st.layout == 'slim' -%}
+    {%- if template == 'product.dofek-knee' -%}{%- render 'df-nye-skin' -%}{%- endif -%}
     <aside class="nyb" dir="rtl" aria-label="ספירה לאחור לשנה החדשה">
       <p>{{ st.heading }}</p>
       {%- render 'df-nye-dial' -%}

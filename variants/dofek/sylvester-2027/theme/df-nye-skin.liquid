@@ -1,0 +1,56 @@
+{%- doc -%}
+  The knee page after dark. The page is drawn from the --pl-* tokens, so the
+  season re-points the tokens inside <main> and every section follows. What
+  is listed one by one below is what does not read them, or reads the same
+  token as ground in one place and as text in another.
+
+  Rendered by df-nye-band, inside its date check, so it goes when the season
+  does.
+{%- enddoc -%}
+<style>
+  main[data-template="product.dofek-knee"] {
+    --pl-white:#071A2E; --pl-porcelain:#071A2E; --pl-cream:#071A2E; --pl-sand:#071A2E;
+    --pl-cream-deep:#0E2743; --pl-sand-deep:#17375A;
+    --pl-ink:#F8F1E7; --pl-ink-soft:#D3CCBF; --pl-taupe:#E5BC63; --pl-clay:#F8F1E7; --wf-rule:#F8F1E7;
+    --pl-line:rgba(242,195,91,.3); --pl-edge:#A98F56; --pl-rule-soft:rgba(242,195,91,.25);
+    --wf-accent-deep:#F2C35B;
+    background:#071A2E; color:#F8F1E7;
+  }
+  /* Bands that were already dark keep a dark ground, one step deeper. */
+  main[data-template="product.dofek-knee"] :is(.dl--dark, .dpf, .dp-bar) { --pl-ink:#03101F; --pl-white:#F8F1E7; background:#03101F; }
+  main[data-template="product.dofek-knee"] .dl--dark :is(.dl__h2, .dl-end__price) { color:#F8F1E7; }
+  main[data-template="product.dofek-knee"] .dl--dark .dl__kicker { color:#E5BC63; }
+  /* Every button that buys stays orange with dark text. */
+  main[data-template="product.dofek-knee"] :is(.wf-btn, .dl-end .wf-btn, .dp-bar .wf-btn) { background:#FB911B; border-color:#FB911B; color:#0B1725; }
+  main[data-template="product.dofek-knee"] .wf-btn:hover { background:#FFA53F; border-color:#FFA53F; }
+
+  main[data-template="product.dofek-knee"] .dp-intro-copy h2,
+  main[data-template="product.dofek-knee"] .dpf__bigtext { color:#F2C35B; }
+  main[data-template="product.dofek-knee"] .dp-benefits__circle { background:#0E2743; }
+  main[data-template="product.dofek-knee"] .dp__stage { border:2px solid #F2C35B; }
+  main[data-template="product.dofek-knee"] .dp__nav { color:#0B1725; }
+  main[data-template="product.dofek-knee"] :is(.dl-mark--y, .dl-step__n, .dl-row__n) { background:#F2C35B; color:#0B1725; }
+
+  main[data-template="product.dofek-knee"] .dsz-tbl thead th { background:#F2C35B; color:#0B1725; }
+
+  /* The bundle app draws its own white cards. They stay white, the brightest
+     thing on the page, and their text is pinned dark. */
+  main[data-template="product.dofek-knee"] .kaching-bundles__block-title { color:#F2C35B !important; }
+  main[data-template="product.dofek-knee"] .kaching-bundles__bar-container { color:#0B1725; }
+  main[data-template="product.dofek-knee"] .kaching-bundles select { color:#0B1725; }
+
+  /* Gold paper on the night, in the two places the page opens and closes. */
+  main[data-template="product.dofek-knee"] :is(.dp, .dpf) {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='460'%3E%3Cg fill='%23F2C35B'%3E%3Cpath opacity='.5' d='M22 60l7 3-3 7-7-3zM338 34l5 6-6 5-5-6zM318 214l8 1-1 5-8-1zM14 262l4 7-6 3-4-7zM344 402l6-4 4 6-6 4zM36 424l8-2 1 5-8 2z'/%3E%3Cg opacity='.55'%3E%3Ccircle cx='52' cy='18' r='1.3'/%3E%3Ccircle cx='300' cy='92' r='1.6'/%3E%3Ccircle cx='10' cy='158' r='1.2'/%3E%3Ccircle cx='350' cy='148' r='1.2'/%3E%3Ccircle cx='28' cy='340' r='1.5'/%3E%3Ccircle cx='330' cy='318' r='1.3'/%3E%3Ccircle cx='180' cy='446' r='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* The frame around the page: header and footer, on this page only. */
+  html:has(main[data-template="product.dofek-knee"]),
+  html:has(main[data-template="product.dofek-knee"]) :is(body, .page-wrapper) { background:#03101F; }
+  body:has(main[data-template="product.dofek-knee"]) #header-component { --color-background-top-row:#03101F !important; --color-background-bottom-row:#03101F !important; --cart-bubble-background:#F2C35B !important; --cart-bubble-text:#0B1725 !important; }
+  body:has(main[data-template="product.dofek-knee"]) #header-component .header__columns { --color-foreground:#F8F1E7; color:#F8F1E7; }
+  body:has(main[data-template="product.dofek-knee"]) #header-component .account-button :is(shopify-account, [slot], .account-button__icon, .account-button__icon *) { color:#F8F1E7 !important; }
+  body:has(main[data-template="product.dofek-knee"]) .page-wrapper > footer .section-background { background:#03101F !important; }
+  body:has(main[data-template="product.dofek-knee"]) .page-wrapper > footer .dfa-foot { background:#03101F; }
+  body:has(main[data-template="product.dofek-knee"]) .page-wrapper > footer :is(h2, p, a, .menu__heading, .menu__heading *, .footer-utilities__text, .policy-list-trigger):not([popover] *, dialog *, .email-signup__input-group *) { color:#F8F1E7; }
+</style>
