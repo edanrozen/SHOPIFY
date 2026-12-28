@@ -1,0 +1,34 @@
+{%- doc -%}
+  The countdown dial. Midnight is fixed to Israel time (1798754400), so a
+  phone set to another zone still counts to the same moment.
+
+  @param {boolean} [small] - The slim version for the product page.
+{%- enddoc -%}
+<div class="nyd{% if small %} nyd--small{% endif %}" data-nyd role="timer" aria-label="הזמן שנשאר עד 2027">
+  <svg class="nyd__ring" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="nyd__ticks">
+      {%- for i in (0..59) -%}{%- assign a = i | times: 6 -%}<path d="M100 5v{% assign five = i | modulo: 5 %}{% if five == 0 %}13{% else %}8{% endif %}" transform="rotate({{ a }} 100 100)"/>{%- endfor -%}
+    </g>
+    <g class="nyd__knob" data-nyd-knob>
+      <circle cx="100" cy="100" r="74" fill="none" stroke="#D9D4CB" stroke-width="7" stroke-dasharray="4 3.75"/>
+      <circle cx="100" cy="100" r="71" fill="#F8F5EF"/>
+      <path class="nyd__arrow" d="M45 84a57 57 0 0 1 78-36m-1-9 5 11-12 3M155 116a57 57 0 0 1-78 36m1 9-5-11 12-3"/>
+    </g>
+  </svg>
+  <span class="nyd__face"><b data-nyd-big></b><i data-nyd-sub></i></span>
+</div>
+{%- unless small -%}
+<style>
+  .nyd { position:relative; width:196px; aspect-ratio:1; flex:none; }
+  .nyd__ring { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 8px 22px rgba(0,0,0,.45)); }
+  .nyd__ticks path { stroke:#6F7480; stroke-width:2.6; stroke-linecap:round; }
+  .nyd__ticks path.is-lit { stroke:#F2C35B; }
+  .nyd__knob { transform-origin:100px 100px; transition:transform .28s cubic-bezier(.16,1,.3,1); }
+  .nyd__arrow { fill:none; stroke:#0B1725; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; opacity:.85; }
+  .nyd__face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#0B1725; line-height:1; text-align:center; }
+  .nyd__face b { font-size:1.85rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .nyd__face i { font-style:normal; font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  @media (max-width:1023px) { .nyd:not(.nyd--small) { width:164px; } .nyd:not(.nyd--small) .nyd__face b { font-size:1.5rem; } .nyd:not(.nyd--small) .nyd__face i { font-size:.95rem; } }
+  @media (prefers-reduced-motion:reduce) { .nyd__knob { transition:none; } }
+</style>
+{%- endunless -%}

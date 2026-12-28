@@ -1,0 +1,59 @@
+{%- doc -%}
+  Runs every countdown dial on the page and the single burst of confetti.
+  Prints nothing after 2 January 2027. The burst shows once per visit, never
+  for a visitor who asked for less motion, and again if midnight arrives
+  while the page is open.
+{%- enddoc -%}
+{%- assign nye_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if nye_now < 1798927200 -%}
+<script>
+  (function () {
+    var END = 1798754400000, calm = matchMedia('(prefers-reduced-motion: reduce)'), done = Date.now() >= END;
+    function still() { return calm.matches || window.dfaStill; }
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var dials = [].map.call(document.querySelectorAll('[data-nyd]'), function (el) {
+      return { el: el, big: el.querySelector('[data-nyd-big]'), sub: el.querySelector('[data-nyd-sub]'), knob: el.querySelector('[data-nyd-knob]'), ticks: el.querySelectorAll('.nyd__ticks path') };
+    });
+    function tick() {
+      var left = Math.max(0, Math.floor((END - Date.now()) / 1000));
+      var d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, s = left % 60;
+      var clock = two(h) + ':' + two(m) + ':' + two(s);
+      dials.forEach(function (x) {
+        if (!left) { x.big.textContent = '2027'; x.sub.textContent = 'שנה טובה'; x.el.setAttribute('aria-label', 'שנה אזרחית טובה'); }
+        else if (d) { x.big.textContent = d === 1 ? 'יום אחד' : d === 2 ? 'יומיים' : d + ' ימים'; x.sub.textContent = clock; }
+        else { x.big.textContent = clock; x.sub.textContent = 'עד 2027'; }
+        for (var i = 0; i < x.ticks.length; i++) x.ticks[i].classList.toggle('is-lit', !left || i < 60 - s);
+        if (!still()) x.knob.style.transform = 'rotate(' + (60 - s) * 6 + 'deg)';
+      });
+      if (!left && !done) { done = true; burst(); }
+    }
+    if (dials.length) { tick(); setInterval(tick, 1000); }
+
+    function burst() {
+      if (still() || document.hidden) return;
+      var c = document.createElement('canvas'), g = c.getContext('2d'), W = innerWidth, H = innerHeight, r = Math.min(devicePixelRatio || 1, 2);
+      c.width = W * r; c.height = H * r; c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none';
+      document.body.appendChild(c); g.scale(r, r);
+      var tones = ['#F2C35B', '#E0A53A', '#F8F1E7', '#FB911B'], bits = [];
+      for (var i = 0; i < 90; i++) {
+        var side = i % 2 ? 1 : -1;
+        bits.push({ x: side > 0 ? -10 : W + 10, y: H * .42, vx: side * (3 + Math.random() * 9) * Math.min(1.5, W / 700 + .5), vy: -6 - Math.random() * 9, w: 5 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, s: (Math.random() - .5) * .3, c: tones[i % 4] });
+      }
+      var t0 = performance.now(), last = t0, LIFE = 2600;
+      (function frame(t) {
+        var age = t - t0, k = Math.min(3, (t - last) / 16.7); last = t;
+        if (age > LIFE || window.dfaStill) { c.remove(); return; }
+        g.clearRect(0, 0, W, H); g.globalAlpha = age > LIFE - 600 ? (LIFE - age) / 600 : 1;
+        bits.forEach(function (b) {
+          b.vy += .28 * k; b.vx *= Math.pow(.985, k); b.x += b.vx * k; b.y += b.vy * k; b.a += b.s * k;
+          g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, Math.cos(b.a * 1.7)); g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+        });
+        requestAnimationFrame(frame);
+      })(t0);
+    }
+    var seen = false; try { seen = sessionStorage.getItem('dofek-nye'); sessionStorage.setItem('dofek-nye', '1'); } catch (e) {}
+    if (!seen) setTimeout(burst, 900);
+  })();
+</script>
+{%- endif -%}

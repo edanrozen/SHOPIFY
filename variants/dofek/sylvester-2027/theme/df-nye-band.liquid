@@ -1,0 +1,75 @@
+{%- doc -%}
+  DOFEK · New Year's band. Two shapes of one section.
+  "slim": the countdown beside one line, above the buy box.
+  "pair": the year-end bundle on the home page, photograph and argument.
+  Retires itself with the rest of the season after 2 January 2027.
+{%- enddoc -%}
+{%- assign nye_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign st = section.settings -%}
+{%- if nye_now < 1798927200 -%}
+  {%- if st.layout == 'slim' -%}
+    <aside class="nyb" dir="rtl" aria-label="ספירה לאחור לשנה החדשה">
+      {%- render 'df-nye-dial', small: true -%}
+      <p>{{ st.heading }}<span>{{ st.text }}</span></p>
+    </aside>
+    <style>
+      .nyb { display:flex; align-items:center; justify-content:center; gap:14px; padding:6px 16px; background:#03101F; color:#F8F1E7; }
+      .nyb p { margin:0; font-size:1.2rem; font-weight:800; line-height:1.2; }
+      .nyb span { display:block; margin-top:3px; font-size:1rem; font-weight:500; }
+      .nyb .nyd { position:relative; width:84px; aspect-ratio:1; flex:none; }
+      .nyb .nyd__ring { width:100%; height:100%; display:block; }
+      .nyb .nyd__ticks path { stroke:#6F7480; stroke-width:3; stroke-linecap:round; }
+      .nyb .nyd__ticks path.is-lit { stroke:#F2C35B; }
+      .nyb .nyd__knob { transform-origin:100px 100px; transition:transform .28s cubic-bezier(.16,1,.3,1); }
+  /* High contrast turns page text white; the dial face stays light, so its text stays black. */
+  html.dfa-contrast .nyd .nyd__face :is(b, i) { color:#000 !important; }
+      .nyb .nyd__arrow { display:none; }
+      .nyb .nyd__face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; margin:0; color:#0B1725; line-height:1; }
+      .nyb .nyd__face b { font-size:.85rem; font-weight:800; font-variant-numeric:tabular-nums; }
+      .nyb .nyd__face i { font-style:normal; font-size:.72rem; font-weight:600; font-variant-numeric:tabular-nums; }
+      @media (prefers-reduced-motion:reduce) { .nyb .nyd__knob { transition:none; } }
+    </style>
+  {%- else -%}
+    <section class="nyp" dir="rtl">
+      <div class="nyp__in">
+        {%- if st.image != blank -%}
+          <img src="{{ st.image | image_url: width: 1200 }}" srcset="{{ st.image | image_url: width: 700 }} 700w, {{ st.image | image_url: width: 1200 }} 1200w" sizes="(min-width:820px) 55vw, 100vw" width="{{ st.image.width }}" height="{{ st.image.height }}" alt="{{ st.image_alt | escape }}" loading="lazy">
+        {%- endif -%}
+        <div>
+          <h2>{{ st.heading }}</h2>
+          <p>{{ st.text }}</p>
+          <a href="{{ st.link }}">{{ st.label }}</a>
+        </div>
+      </div>
+    </section>
+    <style>
+      .nyp { background:#03101F; color:#F8F1E7; }
+      .nyp__in { display:grid; }
+      .nyp img { display:block; width:100%; height:100%; object-fit:cover; }
+      .nyp__in > div { padding:28px 20px 40px; }
+      .nyp h2 { margin:0; color:inherit; font-size:clamp(2.1rem, 4.4vw, 3.6rem); font-weight:800; line-height:1.08; letter-spacing:-.02em; }
+      .nyp p { margin:14px 0 24px; max-width:34ch; font-size:1.15rem; line-height:1.55; }
+      .nyp a { display:inline-grid; place-items:center; min-height:58px; padding:12px 36px; border-radius:999px; background:var(--wf-accent, #FB911B); color:#0B1725; font-size:1.1rem; font-weight:800; text-decoration:none; }
+      .nyp a:focus-visible { outline:3px solid #F8F1E7; outline-offset:4px; }
+      @media (max-width:819px) { .nyp a { width:100%; } }
+      @media (min-width:820px) { .nyp__in { grid-template-columns:1fr 1.25fr; align-items:center; } .nyp__in > div { order:-1; padding:40px clamp(24px,5vw,80px); } }
+    </style>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "DOFEK · פס סילבסטר",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "תצוגה", "default": "pair", "options": [ { "value": "slim", "label": "פס דק עם ספירה" }, { "value": "pair", "label": "תמונה וטקסט" } ] },
+    { "type": "image_picker", "id": "image", "label": "תמונה" },
+    { "type": "text", "id": "image_alt", "label": "תיאור לקוראי מסך" },
+    { "type": "text", "id": "heading", "label": "כותרת" },
+    { "type": "textarea", "id": "text", "label": "טקסט" },
+    { "type": "text", "id": "label", "label": "כפתור" },
+    { "type": "url", "id": "link", "label": "קישור" }
+  ],
+  "presets": [{ "name": "DOFEK · פס סילבסטר" }]
+}
+{% endschema %}
