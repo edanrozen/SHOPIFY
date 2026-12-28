@@ -1,0 +1,135 @@
+{%- comment -%}
+  DOFEK · announcement strip, continuous scroll.
+
+  Replaces the stock bar, which cross-faded three messages every three
+  seconds behind arrows. A fade that quiet reads as a static strip.
+
+  The track is printed twice and shifted by exactly half its width, so the
+  loop has no seam and needs no JavaScript. The second copy is aria-hidden,
+  so a screen reader hears each message once. prefers-reduced-motion stops
+  the movement and lets the line sit still, because a moving line is
+  unreadable to some of the people this shop sells to.
+
+  THE DIRECTION IS THE WHOLE TRICK, and it was wrong once.
+
+  This strip is RTL. In RTL the track is laid out from the container's RIGHT
+  edge and overflows to the LEFT, so every copy of the text that is waiting
+  its turn is sitting off-screen on the left. Moving the track left — which
+  is what translateX(-50%) does, in every writing direction — therefore
+  pushes the text AWAY from the window instead of pulling the next copy in.
+  The bar emptied out completely, then snapped back. Shipped on 1.12 and
+  caught by Edan on the live draft, not by me: I had measured that the track
+  moved and never that the bar stayed full.
+
+  So the sign follows the writing direction, and the check that guards it is
+  not "does it move" but "is the window covered at every moment of the lap".
+{%- endcomment -%}
+
+{%- liquid
+  assign bg = section.settings.bg | default: '#0B1725'
+  assign fg = section.settings.fg | default: '#F8F1E7'
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<aside class="dfm" dir="rtl" aria-label="{{ section.settings.aria | escape }}" style="--dfm-bg:{{ bg }};--dfm-fg:{{ fg }};--dfm-secs:{{ section.settings.speed }}s;">
+  <div class="dfm__win">
+    <div class="dfm__track">
+      {%- for pass in (1..2) -%}
+        <div class="dfm__set"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+          {%- for b in section.blocks -%}
+            <span class="dfm__item" {{ b.shopify_attributes }}>{{ b.settings.text }}</span>
+            <span class="dfm__dot" aria-hidden="true">·</span>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  <button type="button" class="dfm__stop" aria-pressed="false" aria-label="עצירת פס ההודעות" onclick="var on=this.parentNode.classList.toggle('is-stopped');this.setAttribute('aria-pressed',on)"><i aria-hidden="true"></i></button>
+</aside>
+{%- endif -%}
+
+<style>
+  .dfm { position: relative; background: var(--dfm-bg); color: var(--dfm-fg); }
+  .dfm__stop { position: absolute; inset-block: 0; left: 0; width: 44px; display: grid; place-items: center; padding: 0; border: 0; background: var(--dfm-bg); color: var(--dfm-fg); cursor: pointer; }
+  .dfm__stop:focus-visible { outline: 2px solid var(--dfm-fg); outline-offset: -4px; }
+  .dfm__stop i { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+  .dfm.is-stopped .dfm__stop i { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid currentColor; border-right: 0; }
+  .dfm.is-stopped .dfm__track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .dfm__stop { display: none; } }
+  .dfm__win { overflow: hidden; width: 100%; }
+  .dfm__track {
+    display: flex;
+    width: max-content;
+    animation: dfm-run-ltr var(--dfm-secs) linear infinite;
+    will-change: transform;
+  }
+  .dfm__set { display: flex; align-items: center; flex: 0 0 auto; }
+  .dfm__item,
+  .dfm__dot {
+    display: inline-block;
+    padding-block: 11px;
+    font-family: var(--pl-sans, inherit);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--dfm-fg);
+  }
+  .dfm__item { padding-inline: 22px; }
+  .dfm__dot { opacity: .45; }
+
+  /* The track holds two identical sets, so half its width is one full set,
+     and a shift of exactly 50% lands the second set where the first began.
+     Which way it shifts depends on which side the waiting copy is on. */
+  @keyframes dfm-run-ltr {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes dfm-run-rtl {
+    from { transform: translateX(0); }
+    to   { transform: translateX(50%); }
+  }
+
+  .dfm[dir="rtl"] .dfm__track,
+  [dir="rtl"] .dfm .dfm__track { animation-name: dfm-run-rtl; }
+
+  /* A way to stop the movement, which WCAG 2.2.2 asks of anything that
+     moves on its own. Keyboard focus always stops it. Hover only where
+     there is a real pointer: on a touch screen :hover sticks after a tap,
+     and the strip would stay frozen with nothing to un-freeze it. */
+  .dfm__win:focus-within .dfm__track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .dfm__win:hover .dfm__track { animation-play-state: paused; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dfm__track { animation: none; width: 100%; justify-content: center; }
+    .dfm__set:last-child { display: none; }
+    .dfm__item, .dfm__dot { white-space: normal; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DOFEK · פס הודעות זוחל",
+  "max_blocks": 8,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "range", "id": "speed", "label": "זמן סבב מלא", "min": 10, "max": 60, "step": 2, "unit": "שנ", "default": 26 },
+    { "type": "text", "id": "aria", "label": "תיאור לקורא מסך", "default": "הודעות החנות" },
+    { "type": "color", "id": "bg", "label": "רקע", "default": "#0B1725" },
+    { "type": "color", "id": "fg", "label": "טקסט", "default": "#F8F1E7" }
+  ],
+  "blocks": [
+    { "type": "msg", "name": "הודעה", "settings": [ { "type": "text", "id": "text", "label": "טקסט", "default": "משלוחים לכל הארץ" } ] }
+  ],
+  "presets": [
+    { "name": "DOFEK · פס הודעות זוחל",
+      "blocks": [
+        { "type": "msg", "settings": { "text": "משלוח חינם לכל הארץ" } },
+        { "type": "msg", "settings": { "text": "30 יום להחזר כספי" } },
+        { "type": "msg", "settings": { "text": "שירות ותמיכה בעברית, לפני הקנייה ואחריה" } }
+      ] }
+  ]
+}
+{% endschema %}
