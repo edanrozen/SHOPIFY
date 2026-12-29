@@ -1,0 +1,120 @@
+{%- doc -%}
+  A short silent clip on one side, an argument on the other.
+
+  Same grid and names as df-split, so spacing is fixed in one place. The clip
+  is decoration with a poster: it only plays while on screen. Phones may refuse
+  to autoplay (battery saver, in-app browsers); then a large play button shows
+  and the clip starts at the visitor's first tap anywhere. A visitor who asked
+  for reduced motion gets the poster and the play button, never an autostart.
+{%- enddoc -%}
+
+<section class="df-split{% if section.settings.ground == 'tint' %} df-split--tint{% endif %}">
+  <div class="pl-wrap">
+    <div class="df-split__in">
+      {%- if section.settings.video != blank -%}
+        <figure class="df-split__media dcl">
+          <div class="dcl__frame">
+          <video data-dcl muted loop playsinline preload="none" width="834" height="754"
+            {% if section.settings.poster != blank %}poster="{{ section.settings.poster | image_url: width: 900 }}"{% endif %}
+            aria-label="{{ section.settings.alt | escape }}">
+            {%- for s in section.settings.video.sources -%}
+              {%- if s.format == 'mp4' -%}<source src="{{ s.url }}" type="{{ s.mime_type }}">{%- endif -%}
+            {%- endfor -%}
+          </video>
+          <button type="button" class="dcl__stop" data-dcl-stop aria-label="עצירת הסרטון">עצירה</button>
+          </div>
+          {%- if section.settings.note != blank -%}<figcaption>{{ section.settings.note }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endif -%}
+      <div class="df-split__body">
+        {%- if section.settings.kicker != blank -%}<p class="df-kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 class="df-h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="df-lede">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dcl__frame { position:relative; border-radius:inherit; }
+  .dcl__stop { position:absolute; top:10px; left:10px; min-height:44px; padding:0 16px; border:0; border-radius:22px; background:#0B1725; color:#F8F1E7; font:600 1rem/1 var(--pl-sans, inherit); cursor:pointer; }
+  .dcl__stop.is-off { top:50%; left:50%; transform:translate(-50%,-50%); min-height:60px; padding:0 28px; border-radius:30px; font-size:1.2rem; box-shadow:0 0 0 3px #F8F1E7; }
+  .dcl__stop.is-off:not(.is-wait)::before { content:""; display:inline-block; margin-inline-end:10px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent currentColor; vertical-align:-2px; }
+  .dcl__stop:focus-visible { outline:3px solid #1A66FF; outline-offset:2px; }
+  .dcl video { display:block; width:100%; height:auto; aspect-ratio:834/754; object-fit:cover; border-radius:inherit; background:#0a4fae; }
+  .dcl figcaption { margin-top:8px; font-size:.9rem; color:var(--pl-ink-soft); }
+</style>
+<script>
+  (function () {
+    var v = document.querySelector('#shopify-section-{{ section.id }} [data-dcl]');
+    if (!v) return;
+    var b = v.parentNode.querySelector('[data-dcl-stop]');
+    var held = false, seen = false, wait = false;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* iOS only counts a clip as silent when the property is set, not just the attribute. */
+    v.muted = true; v.defaultMuted = true;
+
+    function label() {
+      var off = v.paused || wait;
+      b.classList.toggle('is-off', off);
+      b.classList.toggle('is-wait', wait);
+      b.textContent = wait ? 'טוען…' : off ? 'הפעלה' : 'עצירה';
+      b.setAttribute('aria-label', wait ? 'הסרטון נטען' : off ? 'הפעלת הסרטון' : 'עצירת הסרטון');
+    }
+    function start() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { wait = false; label(); });
+    }
+    function auto() { return seen && v.paused && !held && !calm && !window.dfaStill; }
+
+    /* A pause the visitor asked for is kept: scrolling away and back does not restart it. */
+    b.addEventListener('click', function () {
+      if (v.paused) { held = false; start(); } else { held = true; wait = false; v.pause(); }
+    });
+    v.addEventListener('waiting', function () { wait = !v.paused; label(); });
+    v.addEventListener('playing', function () { wait = false; label(); });
+    v.addEventListener('pause', function () { wait = false; label(); });
+    var last = v.querySelector('source:last-of-type');
+    if (last) last.addEventListener('error', function () { b.hidden = true; });
+    label();
+
+    if (!('IntersectionObserver' in window)) return;
+    if (!calm) {
+      /* Fetch the clip just before it is reached, so it is ready on a slow line. */
+      var near = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        near.disconnect();
+        if (window.dfaStill || !v.paused) return;
+        v.preload = 'auto'; v.load();
+      }, { rootMargin: '900px 0px' });
+      near.observe(v);
+    }
+    new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].isIntersecting;
+      if (!seen) v.pause(); else if (auto()) start();
+    }, { threshold: .25 }).observe(v);
+
+    /* The phone refused to autoplay: a real tap is allowed to start it. */
+    ['touchend', 'click'].forEach(function (n) {
+      document.addEventListener(n, function (e) { if (!b.contains(e.target) && auto()) start(); }, { passive: true });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "DOFEK · סרטון וטקסט",
+  "tag": "section",
+  "settings": [
+    { "type": "video", "id": "video", "label": "סרטון" },
+    { "type": "image_picker", "id": "poster", "label": "תמונת פתיחה" },
+    { "type": "text", "id": "alt", "label": "תיאור לקוראי מסך" },
+    { "type": "text", "id": "note", "label": "שורה מתחת לסרטון" },
+    { "type": "select", "id": "ground", "label": "רקע", "default": "white", "options": [ { "value": "white", "label": "לבן" }, { "value": "tint", "label": "בהיר" } ] },
+    { "type": "text", "id": "kicker", "label": "שורת פתיחה" },
+    { "type": "text", "id": "heading", "label": "כותרת" },
+    { "type": "textarea", "id": "text", "label": "טקסט" }
+  ],
+  "presets": [{ "name": "DOFEK · סרטון וטקסט" }]
+}
+{% endschema %}
