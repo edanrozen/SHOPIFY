@@ -4843,3 +4843,20 @@ ShopifyQL, 14 יום: 345 מתוך 777 ביקורים הם מחשבים מארה
 **31.12, קריאייטיב:** `concepts/2026-12-31-pair-surprise/`, «2 תומכי ברך + הפתעה, מבצע סוף השנה בדופק», פיד וסטורי. ההפתעה = גרבי במבוק מחבילת הזוג. ממתין לאישור, לא הועלה. 1.5 קרדיטים.
 
 **31.12 בערב:** מודעה `31-pair-surprise` נוספה לקמפיין `knee-3112` לבקשת עידן. התקציב 80₪, ללא שינוי. **להחליף או לכבות בתחילת ינואר** («סוף השנה»).
+
+## 01.01.2027, 10:41: reading of «ברך מדברת + 3 תמונות · 31.12» (no changes made)
+
+Since launch (31.12 07:45): 103.54₪, 1,676 impressions, 36 link clicks (2.88₪ per click), 0 purchases.
+Shopify, Israel, utm `knee-3112`: 34 sessions, 3 with a cart, 1 reached checkout, 0 completed.
+
+| Ad | Spend ₪ | Clicks | Sessions | Carts (Shopify) | Checkout |
+|---|---|---|---|---|---|
+| pair-surprise | 32.28 | 13 | 11 | 1 | 0 |
+| info-clean | 31.74 | 9 | 10 | 2 | 1 |
+| info-layers | 19.66 | 4 | 4 | 0 | 0 |
+| info-arrows | 15.65 | 7 | 7 | 0 | 0 |
+| knee-kitchen (video) | 4.00 | 2 | 2 | 0 | 0 |
+| knee-dog (video) | 0.21 | 0 | 0 | 0 | 0 |
+
+Videos: 4.21 / 103.54 = 4% of spend, so they have not been tested. Break-even CPA is ~129₪, not reached yet.
+TikTok: 45 sessions over the two days (35 + 10), 1 cart and checkout, 0 purchases.
