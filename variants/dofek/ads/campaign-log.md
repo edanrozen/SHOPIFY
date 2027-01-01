@@ -4867,3 +4867,5 @@ TikTok: 45 sessions over the two days (35 + 10), 1 cart and checkout, 0 purchase
 - `gift-*`: «קונים זוג. הגרביים עלינו.» Pattern 1 in `competitor-ads-deep-2026-12-23.md` (the offer is the creative; Solix shows the gifts).
 - `couple-*`: «אחד לו. אחד לה.» Pattern 2 (a real-looking everyday person wearing the product). Colour and size are chosen per support in the live bundle, checked on the product page.
 Both say «מבצע סוף השנה בדופק». Waiting for approval, not uploaded to Meta.
+
+01.01.2027, third round: the owner rejected `2027-01-01-pair-research` (design, picture, copy and idea) and chose the style of `31-pair-surprise`: dark, festive, gold, product large. New: `concepts/2027-01-01-pair-gold/`, `podium-*` and `box-*`, feed and story. Waiting for approval, not uploaded to Meta.
