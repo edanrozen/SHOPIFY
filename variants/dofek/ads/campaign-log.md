@@ -4860,3 +4860,5 @@ Shopify, Israel, utm `knee-3112`: 34 sessions, 3 with a cart, 1 reached checkout
 
 Videos: 4.21 / 103.54 = 4% of spend, so they have not been tested. Break-even CPA is ~129₪, not reached yet.
 TikTok: 45 sessions over the two days (35 + 10), 1 cart and checkout, 0 purchases.
+
+01.01.2027: two new still ads for the pair offer made in Higgsfield (orange studio, living room), feed and story sizes, in `concepts/2027-01-01-pair-two/`. Text: «מבצע סוף השנה בדופק». Waiting for approval, not uploaded to Meta.

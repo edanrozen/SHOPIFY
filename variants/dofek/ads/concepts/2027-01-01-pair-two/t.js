@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');const u=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
+const J={'orange-feed':['1.png',1440,70,'#fff','#0B1725','#fff',0],'orange-story':['2.png',1920,270,'#fff','#0B1725','#fff',1],'home-feed':['3.png',1440,70,'#0B1725','#FF7A1A','#0B1725',0],'home-story':['4.png',1920,290,'#0B1725','#FF7A1A','#0B1725',1]};
+(async()=>{const b=await chromium.launch();await Promise.all(process.argv.slice(2).map(async n=>{const [src,h,top,c,bg,bc,s]=J[n];const home=n.startsWith('home');
+const p=await b.newPage({viewport:{width:1080,height:h}});
+await p.setContent(`<meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@800;900&display=block" rel="stylesheet"><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:${h}px;background:url(${u(src)}) ${n=='orange-story'?'center top/110% auto':'center/cover'};direction:rtl;font-family:Heebo;font-weight:900;text-align:center;position:relative}
+.w{position:absolute;top:${top}px;left:50px;right:50px}.a{font-size:${home?142:150}px;line-height:1;letter-spacing:-3px;color:${c}}.c{display:inline-block;margin-top:${s?34:28}px;background:${bg};color:${bc};font-size:64px;line-height:1;padding:20px 44px 24px;border-radius:20px}</style>
+<div class=w>${home?'<div class=a>זוג תומכי ברך</div>':'<div class=a>2 תומכי ברך</div>'}<div class=c>מבצע סוף השנה בדופק</div></div>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:n+'.jpg',type:'jpeg',quality:92})}));await b.close()})()
