@@ -4869,3 +4869,9 @@ TikTok: 45 sessions over the two days (35 + 10), 1 cart and checkout, 0 purchase
 Both say «מבצע סוף השנה בדופק». Waiting for approval, not uploaded to Meta.
 
 01.01.2027, third round: the owner rejected `2027-01-01-pair-research` (design, picture, copy and idea) and chose the style of `31-pair-surprise`: dark, festive, gold, product large. New: `concepts/2027-01-01-pair-gold/`, `podium-*` and `box-*`, feed and story. Waiting for approval, not uploaded to Meta.
+
+## 02.01.2027, 13:48: both videos paused in `knee-3112`
+
+At the owner's request `31-knee-kitchen` and `31-knee-dog` were paused. Campaign and budget (80₪/day) unchanged, four image ads still active.
+Since launch: 17.40 + 1.14 + 5.16 + 40.84 + 51.21 + 75.95 = 191.70₪. The two videos: 6.30₪, 53 impressions, never really tested.
+Shopify, Israel: 67 sessions, 6 carts (pair-surprise 2, info-clean 3, info-layers 1), 2 reached checkout, 0 purchases.
