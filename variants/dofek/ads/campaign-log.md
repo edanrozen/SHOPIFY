@@ -4875,3 +4875,7 @@ Both say «מבצע סוף השנה בדופק». Waiting for approval, not uplo
 At the owner's request `31-knee-kitchen` and `31-knee-dog` were paused. Campaign and budget (80₪/day) unchanged, four image ads still active.
 Since launch: 17.40 + 1.14 + 5.16 + 40.84 + 51.21 + 75.95 = 191.70₪. The two videos: 6.30₪, 53 impressions, never really tested.
 Shopify, Israel: 67 sessions, 6 carts (pair-surprise 2, info-clean 3, info-layers 1), 2 reached checkout, 0 purchases.
+
+**02.01.2027, מבצע חדש של עידן: קונים תומך ומקבלים את השני במתנה.** נבדק בסל: 199.99₪ + 0₪. טיוטת תמה `190151819316` וארבע פרסומות (1+1 ו-2027, פיד וסטורי) ב-`variants/dofek/new-year-2027/`, ממתינות לאישור. לא עלו ולא פורסמו.
+אחרי אישור: לכבות `31-pair-surprise` (ההפתעה, גרביים, כבר לא בחבילה) ולהעלות את שתי החדשות.
+**תקלה באתר החי:** הכפתור הצף מוסיף תומך אחד ב-180₪ גם כשנבחר הזוג. תוקן בטיוטה בלבד.

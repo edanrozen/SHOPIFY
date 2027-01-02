@@ -1,0 +1,55 @@
+{%- doc -%}
+  DOFEK · New Year's band. Two shapes of one section.
+  "slim": prints nothing but the night colours of the knee page.
+  "pair": the second brace is a gift, photograph and argument.
+  Retires itself with the rest of the season after 31 January 2027.
+{%- enddoc -%}
+{%- assign nye_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign st = section.settings -%}
+{%- if nye_now < 1801432800 -%}
+  {%- if st.layout == 'slim' -%}
+    {%- if template == 'product.dofek-knee' -%}{%- render 'df-nye-skin' -%}{%- endif -%}
+  {%- else -%}
+    <section class="nyp" dir="rtl">
+      <div class="nyp__in">
+        {%- if st.image != blank -%}
+          <img src="{{ st.image | image_url: width: 1200 }}" srcset="{{ st.image | image_url: width: 700 }} 700w, {{ st.image | image_url: width: 1200 }} 1200w" sizes="(min-width:820px) 55vw, 100vw" width="{{ st.image.width }}" height="{{ st.image.height }}" alt="{{ st.image_alt | escape }}" loading="lazy">
+        {%- endif -%}
+        <div>
+          <h2>{{ st.heading }}</h2>
+          <p>{{ st.text }}</p>
+          <a href="{{ st.link }}">{{ st.label }}</a>
+        </div>
+      </div>
+    </section>
+    <style>
+      .nyp { background:#03101F; color:#F8F1E7; }
+      .nyp__in { display:grid; }
+      .nyp img { display:block; width:100%; height:100%; object-fit:cover; }
+      .nyp__in > div { padding:28px 20px 40px; }
+      .nyp h2 { margin:0; color:inherit; font-size:clamp(2.1rem, 4.4vw, 3.6rem); font-weight:800; line-height:1.08; letter-spacing:-.02em; }
+      .nyp p { margin:14px 0 24px; max-width:34ch; font-size:1.15rem; line-height:1.55; }
+      .nyp a { display:inline-grid; place-items:center; min-height:58px; padding:12px 36px; border-radius:999px; background:var(--wf-accent, #FB911B); color:#0B1725; font-size:1.1rem; font-weight:800; text-decoration:none; }
+      .nyp a:focus-visible { outline:3px solid #F8F1E7; outline-offset:4px; }
+      @media (max-width:819px) { .nyp a { width:100%; } }
+      @media (min-width:820px) { .nyp__in { grid-template-columns:1fr 1.25fr; align-items:center; } .nyp__in > div { order:-1; padding:40px clamp(24px,5vw,80px); } }
+    </style>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "DOFEK · פס סילבסטר",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "תצוגה", "default": "pair", "options": [ { "value": "slim", "label": "צבעי העונה בלבד" }, { "value": "pair", "label": "תמונה וטקסט" } ] },
+    { "type": "image_picker", "id": "image", "label": "תמונה" },
+    { "type": "text", "id": "image_alt", "label": "תיאור לקוראי מסך" },
+    { "type": "textarea", "id": "heading", "label": "כותרת" },
+    { "type": "textarea", "id": "text", "label": "טקסט" },
+    { "type": "text", "id": "label", "label": "כפתור" },
+    { "type": "url", "id": "link", "label": "קישור" }
+  ],
+  "presets": [{ "name": "DOFEK · פס סילבסטר" }]
+}
+{% endschema %}

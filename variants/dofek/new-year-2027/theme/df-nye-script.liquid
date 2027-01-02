@@ -1,0 +1,73 @@
+{%- doc -%}
+  The season in script: one burst of confetti, and the offer on the knee page.
+  Prints nothing after 31 January 2027. The burst shows once per visit, never for a
+  visitor who asked for less motion.
+{%- enddoc -%}
+{%- assign nye_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if nye_now < 1801432800 -%}
+<script>
+  (function () {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+    function still() { return calm.matches || window.dfaStill; }
+    function burst() {
+      if (still() || document.hidden) return;
+      var c = document.createElement('canvas'), g = c.getContext('2d'), W = innerWidth, H = innerHeight, r = Math.min(devicePixelRatio || 1, 2);
+      c.width = W * r; c.height = H * r; c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none';
+      document.body.appendChild(c); g.scale(r, r);
+      var tones = ['#F2C35B', '#E0A53A', '#F8F1E7', '#FB911B'], bits = [];
+      for (var i = 0; i < 90; i++) {
+        var side = i % 2 ? 1 : -1;
+        bits.push({ x: side > 0 ? -10 : W + 10, y: H * .42, vx: side * (3 + Math.random() * 9) * Math.min(1.5, W / 700 + .5), vy: -6 - Math.random() * 9, w: 5 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, s: (Math.random() - .5) * .3, c: tones[i % 4] });
+      }
+      var t0 = performance.now(), last = t0, LIFE = 2600;
+      (function frame(t) {
+        var age = t - t0, k = Math.min(3, (t - last) / 16.7); last = t;
+        if (age > LIFE || window.dfaStill) { c.remove(); return; }
+        g.clearRect(0, 0, W, H); g.globalAlpha = age > LIFE - 600 ? (LIFE - age) / 600 : 1;
+        bits.forEach(function (b) {
+          b.vy += .28 * k; b.vx *= Math.pow(.985, k); b.x += b.vx * k; b.y += b.vy * k; b.a += b.s * k;
+          g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, Math.cos(b.a * 1.7)); g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+        });
+        requestAnimationFrame(frame);
+      })(t0);
+    }
+    var seen = false; try { seen = sessionStorage.getItem('dofek-nye'); sessionStorage.setItem('dofek-nye', '1'); } catch (e) {}
+    if (!seen) setTimeout(burst, 900);
+
+    /* The page says "buy one, get the second free", so the bundle app opens on
+       that bundle instead of on the single brace. It steps in once, and never
+       after the visitor has touched the choice. */
+    var PAIR = '.kaching-bundles__bar[data-deal-bar-id="AUUU"]';
+    if (document.querySelector('main[data-template="product.dofek-knee"]')) {
+      var touched = false, tries = 0;
+      ['pointerdown', 'keydown'].forEach(function (n) {
+        document.addEventListener(n, function (e) { if (e.isTrusted && e.target.closest && e.target.closest('.kaching-bundles')) touched = true; }, true);
+      });
+      /* Words the bundle app still carries from the year-end offer. Each one is
+         replaced only while it is exactly this; edit it in the app and this
+         does nothing. */
+      var WORDS = {
+        '🎉 מבצע סוף השנה של DOFEK': 'מבצע פתיחת שנה 2027',
+        'חבילת סוף השנה: 2 תומכי ברך + גרביים במתנה 🎁': 'קונים תומך ומקבלים את השני במתנה 🎁',
+        'מגן הברך של DOFEK': 'תומך ברך אחד'
+      };
+      function reword(root) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t;
+        while ((t = w.nextNode())) { var v = WORDS[t.nodeValue.trim()]; if (v && !/SCRIPT|STYLE/.test(t.parentNode.nodeName)) t.nodeValue = v; }
+      }
+      (function wait() {
+        var bar = document.querySelector(PAIR);
+        if (!bar) { if (++tries < 60) setTimeout(wait, 200); return; }
+        var box = bar.closest('.kaching-bundles') || bar.parentNode;
+        reword(box);
+        new MutationObserver(function () { reword(box); }).observe(box, { childList: true, subtree: true, characterData: true });
+        setTimeout(function () {
+          var now = document.querySelector(PAIR);
+          if (!touched && now && !now.classList.contains('kaching-bundles__bar--selected')) { var pick = now.querySelector('input[type=radio]'); if (pick) pick.click(); }
+        }, 300);
+      })();
+    }
+  })();
+</script>
+{%- endif -%}

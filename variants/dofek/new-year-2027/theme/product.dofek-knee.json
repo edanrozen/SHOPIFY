@@ -1,0 +1,618 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "buy": {
+      "type": "df-pdp",
+      "blocks": {
+        "perk1": {
+          "type": "perk",
+          "settings": {
+            "icon": "return",
+            "title": "30 יום להחזר כספי",
+            "text": "בהתאם למדיניות ההחזרות."
+          }
+        },
+        "perk2": {
+          "type": "perk",
+          "settings": {
+            "icon": "ship",
+            "title": "משלוח חינם",
+            "text": "10–14 ימי עסקים, כולל מספר מעקב."
+          }
+        },
+        "perk3": {
+          "type": "perk",
+          "settings": {
+            "icon": "chat",
+            "title": "צריכים עזרה?",
+            "text": "כתבו לנו ונחזור אליכם ביום עסקים."
+          }
+        }
+      },
+      "block_order": [
+        "perk1",
+        "perk2",
+        "perk3"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "תומך ברך DOFEK",
+        "tagline": "",
+        "lede": "",
+        "bullets": "",
+        "ship_note": "",
+        "select_label": "בחירת צבע ומידה",
+        "size_help": "",
+        "atc_label": "הוספה לסל"
+      }
+    },
+    "buyhelp": {
+      "type": "df-buyhelp",
+      "settings": {
+        "size_label": "לא בטוחים במידה?"
+      }
+    },
+    "problem": {
+      "type": "df-split",
+      "settings": {
+        "image": "shopify://shop_images/264558D3-E20E-45F3-8B43-92828B8A2AB2.png",
+        "image_alt": "אישה עולה במדרגות ומחזיקה בברך המסומנת באדום",
+        "ground": "tint",
+        "flip": false,
+        "kicker": "מוכר לכם?",
+        "heading": "קשה לכם לעלות מדרגות או לעמוד הרבה זמן?",
+        "text": "חוסר יציבות בברך מקשה על פעולות פשוטות ביום־יום.",
+        "points": "עלייה וירידה במדרגות|קימה וישיבה|עמידה ממושכת בעבודה|הליכה ופעילות גופנית",
+        "cta_label": "",
+        "cta_link": ""
+      }
+    },
+    "clip": {
+      "type": "df-clip",
+      "settings": {
+        "video": "shopify://files/videos/dofek-turn-and-stand.mp4",
+        "poster": "shopify://shop_images/dofek-strap-vs-dial-poster.jpg",
+        "alt": "אחד מסתבך עם רצועות סקוץ', השני מסובב גלגלת וקם",
+        "note": "סרטון הדמיה",
+        "ground": "white",
+        "kicker": "רואים את ההבדל",
+        "heading": "מה ההבדל בין DOFEK לתומך עם סקוץ'?",
+        "text": "אין רצועות למתוח ולהדביק. לובשים, מסובבים את הגלגלת, והשרוכים בצד מתהדקים סביב הברך."
+      }
+    },
+    "features": {
+      "type": "df-feature",
+      "blocks": {
+        "row1": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/dofek-detail-dial.png",
+            "alt": "תקריב של וסת הלחץ הלבן והסריג סביבו",
+            "title": "גלגלת שמכוונים ביד אחת",
+            "text": "בישיבה רוצים פחות לחץ, במדרגות יותר. מסובבים כדי להדק או לשחרר, בלי להוריד את התומך."
+          }
+        },
+        "row2": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/dofek-detail-lattice.png",
+            "alt": "תקריב של רשת המייצבים המשושית לאורך צד התומך",
+            "title": "מייצבי צד",
+            "text": "תמיכה משני צדי הברך, בלי להגביל כיפוף ויישור."
+          }
+        },
+        "row3": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/dofek-detail-gelpad.png",
+            "alt": "תקריב של כרית הג׳ל המחוררת",
+            "title": "כרית ג׳ל סביב הפיקה",
+            "text": "מפזרת את הלחץ סביב הפיקה, ומחוררת לאוורור."
+          }
+        }
+      },
+      "block_order": [
+        "row1",
+        "row2",
+        "row3"
+      ],
+      "settings": {
+        "kicker": "איך התומך בנוי",
+        "heading": "תמיכה שאפשר לכוון",
+        "text": "",
+        "centred": true,
+        "numbered": false,
+        "ground": "tint"
+      }
+    },
+    "steps": {
+      "type": "df-steps",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/dofek-step-1-wear.png",
+            "alt": "גבר מבוגר מחליק את תומך הברך על הברך בישיבה",
+            "title": "מלבישים",
+            "text": "מחליקים את התומך על הברך."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/dofek-step-2-place.png",
+            "alt": "שתי ידיים ממרכזות את כרית הג׳ל סביב פיקת הברך",
+            "title": "ממקמים",
+            "text": "ממרכזים את כרית הג׳ל סביב הפיקה."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/dofek-step-3-tighten.png",
+            "alt": "אצבעות מסובבות את וסת הלחץ בצד התומך",
+            "title": "מהדקים",
+            "text": "מסובבים עד שנוח. בחזרה — משחרר."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "איך משתמשים?",
+        "text": "",
+        "centred": false,
+        "anchor": "dp-steps",
+        "ground": "white"
+      }
+    },
+    "compare": {
+      "type": "df-compare",
+      "blocks": {
+        "line1": {
+          "type": "line",
+          "settings": {
+            "label": "וסת לחץ שאפשר לכוון אחרי שלובשים",
+            "us": true,
+            "them": false
+          }
+        },
+        "line2": {
+          "type": "line",
+          "settings": {
+            "label": "שני מייצבי צד לאורך המפרק",
+            "us": true,
+            "them": false
+          }
+        },
+        "line3": {
+          "type": "line",
+          "settings": {
+            "label": "כרית ג׳ל ייעודית סביב הפיקה",
+            "us": true,
+            "them": false
+          }
+        },
+        "line4": {
+          "type": "line",
+          "settings": {
+            "label": "אחיזה פנימית נגד גלישה",
+            "us": true,
+            "them": false
+          }
+        },
+        "line5": {
+          "type": "line",
+          "settings": {
+            "label": "סריג גמיש ונושם",
+            "us": true,
+            "them": true
+          }
+        },
+        "line6": {
+          "type": "line",
+          "settings": {
+            "label": "אפשר ללבוש על כל אחת מהברכיים",
+            "us": true,
+            "them": true
+          }
+        },
+        "line_honest": {
+          "type": "line",
+          "settings": {
+            "label": "לא יוצר בליטה מתחת לבגדים צמודים",
+            "us": false,
+            "them": true
+          }
+        }
+      },
+      "block_order": [
+        "line1",
+        "line2",
+        "line3",
+        "line4",
+        "line5",
+        "line6",
+        "line_honest"
+      ],
+      "settings": {
+        "kicker": "השוואה",
+        "heading": "מול שרוול ברך רגיל",
+        "text": "רק מה שאפשר לראות בתמונות ולבדוק ביד. בשורה האחרונה הצד השני מנצח.",
+        "centred": true,
+        "us": "DOFEK",
+        "them": "שרוול ברך רגיל",
+        "ground": "tint"
+      }
+    },
+    "testimonials": {
+      "type": "wf-testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "משה פ.",
+            "date": "10.11.2026",
+            "headline": "תמיכה לאורך היום",
+            "quote": "מגן מצוין השימוש בו קל מאוד והגלגלת מאוד עוזרת לי. אני יכול פשוט לכוון אותו לפי מה שנוח לי."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "מיכל נ.",
+            "date": "8.11.2026",
+            "headline": "רכישה מוצלחת",
+            "quote": "המוצר נראה בדיוק כמו בתמונות, איכות הבד טובה והאפשרות לכוון את ההידוק היא יתרון משמעותי מבחינתי."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2"
+      ],
+      "settings": {
+        "heading": "תראו מה הלקוחות שלנו אומרים!",
+        "kicker": "חוויות של לקוחות DOFEK",
+        "text": "חוות דעת על השימוש בתומך הברך בחיי היום־יום."
+      },
+      "disabled": true
+    },
+    "review": {
+      "type": "df-review",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "photo": "shopify://shop_images/dofek-review-merav.jpg",
+            "photo_alt": "לקוחה לובשת את תומך הברך DOFEK הלבן על הברך, צילום מראה בבית",
+            "rating": 5,
+            "headline": "תמיכה לאורך היום",
+            "quote": "אני משתמשת בו בזמן הליכות ובפעילויות יומיומיות. הוא נוח ללבישה ונותן לי תחושת תמיכה בלי להרגיש מוגבלת בתנועה.",
+            "name": "מירב צ.",
+            "date": "8.11.2026",
+            "verified": false,
+            "verified_label": "מאומת"
+          }
+        }
+      },
+      "block_order": [
+        "r1"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "לקוחות ממליצים",
+        "anchor": "dp-recommend"
+      },
+      "disabled": true
+    },
+    "sizes": {
+      "type": "df-sizechart",
+      "blocks": {
+        "m": {
+          "type": "row",
+          "settings": {
+            "label": "M",
+            "weight": "40–60 קילו",
+            "thigh": "36–42"
+          }
+        },
+        "l": {
+          "type": "row",
+          "settings": {
+            "label": "L",
+            "weight": "60–77 קילו",
+            "thigh": "42–48"
+          }
+        },
+        "xl": {
+          "type": "row",
+          "settings": {
+            "label": "XL",
+            "weight": "77–95 קילו",
+            "thigh": "48–54"
+          }
+        },
+        "xxl": {
+          "type": "row",
+          "settings": {
+            "label": "XXL",
+            "weight": "95–113 קילו",
+            "thigh": "54–62"
+          }
+        }
+      },
+      "block_order": [
+        "m",
+        "l",
+        "xl",
+        "xxl"
+      ],
+      "settings": {
+        "heading": "איזו מידה מתאימה לי?",
+        "col_size": "מידה",
+        "col_weight": "משקל גוף",
+        "col_thigh": "היקף ירך (ס\"מ)",
+        "measure": "מודדים את היקף הירך מעט מעל הברך, בעמידה ובשריר רפוי. אין סרט מדידה? חוט וסרגל עושים את העבודה.",
+        "between": "נופלים בין שתי מידות? כתבו לנו לפני ההזמנה ונעזור לבחור.",
+        "open_label": "טבלת מידות",
+        "anchor": "dp-sizes"
+      }
+    },
+    "voices": {
+      "type": "df-voices",
+      "disabled": true,
+      "settings": {
+        "kicker": "חוות דעת",
+        "heading": "מה אומרים עלינו",
+        "text": "",
+        "empty_text": "החנות חדשה ועדיין אין כאן חוות דעת. לא נכתוב ביקורות שלא נכתבו.",
+        "container": "looxReviews",
+        "anchor": "dp-reviews",
+        "ground": "tint"
+      }
+    },
+    "faq": {
+      "type": "df-faq",
+      "blocks": {
+        "qa1": {
+          "type": "qa",
+          "settings": {
+            "q": "מקבלים תומך אחד או זוג?",
+            "a": "תומך שמתאים לברך ימין או שמאל. בוחרים במבצע 1+1 למעלה ומקבלים שניים, כל אחד בצבע ובמידה שתבחרו. אפשר גם תומך אחד."
+          }
+        },
+        "qa9": {
+          "type": "qa",
+          "settings": {
+            "q": "איך בוחרים מידה?",
+            "a": "לפי משקל והיקף ירך בטבלת המידות. מודדים מעט מעל הברך. מתאימים לשתי מידות? כתבו לנו לפני ההזמנה."
+          }
+        },
+        "qa_talk": {
+          "type": "qa",
+          "settings": {
+            "q": "אפשר לדבר עם מישהו לפני שמזמינים?",
+            "a": "כן. כתבו לנו בעמוד יצירת הקשר ונחזור אליכם בעברית, ביום עסקים."
+          }
+        },
+        "qa_pay": {
+          "type": "qa",
+          "settings": {
+            "q": "איך משלמים, וזה מאובטח?",
+            "a": "בכרטיס אשראי, בעמוד תשלום מאובטח של Shopify. פרטי הכרטיס נמסרים ישירות לחברת הסליקה ולא נשמרים אצלנו."
+          }
+        },
+        "qa2": {
+          "type": "qa",
+          "settings": {
+            "q": "כמה זמן לוקח המשלוח?",
+            "a": "10–14 ימי עסקים. חינם, עם מספר מעקב."
+          }
+        },
+        "qa8": {
+          "type": "qa",
+          "settings": {
+            "q": "ומה אם המידה לא מתאימה?",
+            "a": "אפשר לבקש החזר תוך 30 יום מקבלת המוצר, בכפוף למדיניות ההחזרות באתר. עלות משלוח ההחזרה חלה על הלקוח — לכן אם אתם מתלבטים בין מידות, עדיף לשאול אותנו לפני."
+          }
+        },
+        "qa3": {
+          "type": "qa",
+          "settings": {
+            "q": "איך מכוונים את התומך?",
+            "a": "מסובבים את הווסת כדי להדק, ובחזרה כדי לשחרר."
+          }
+        },
+        "qa4": {
+          "type": "qa",
+          "settings": {
+            "q": "איך מונעים מהתומך להחליק?",
+            "a": "ממקמים נכון סביב הברך ומהדקים בהדרגה. אם הוא מחליק — לשחרר ולהתאים מחדש."
+          }
+        },
+        "qa5": {
+          "type": "qa",
+          "settings": {
+            "q": "אפשר ללבוש אותו בזמן פעילות?",
+            "a": "כן, הסריג גמיש ומיועד לתנועה. הקפידו שההידוק יהיה נוח."
+          }
+        },
+        "qa6": {
+          "type": "qa",
+          "settings": {
+            "q": "איך מכבסים?",
+            "a": "כביסה ידנית עדינה וייבוש באוויר. בלי מייבש ובלי חום."
+          }
+        }
+      },
+      "block_order": [
+        "qa1",
+        "qa9",
+        "qa_talk",
+        "qa_pay",
+        "qa2",
+        "qa8",
+        "qa3",
+        "qa4",
+        "qa5",
+        "qa6"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "שאלות נפוצות",
+        "text": "",
+        "centred": true,
+        "open_first": false,
+        "anchor": "dp-faq",
+        "ground": "white"
+      }
+    },
+    "proof": {
+      "type": "df-proof",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "גלגלת כיוונון",
+            "label": "מהדקים ומשחררים ביד אחת"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "חינם",
+            "label": "משלוח לכל הארץ"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "שירות בעברית",
+            "label": "לפני הקנייה ואחריה"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s3",
+        "s2"
+      ],
+      "settings": {
+        "kicker": "",
+        "big_number": "30 יום",
+        "big_label": "להחזר כספי, בהתאם למדיניות",
+        "note": "",
+        "foot": "",
+        "anchor": "dp-proof"
+      }
+    },
+    "trust": {
+      "type": "df-trust",
+      "blocks": {
+        "t1": {
+          "type": "point",
+          "settings": {
+            "icon": "home",
+            "title": "משלוח עד הבית",
+            "text": "חינם לכל הארץ, 10–14 ימי עסקים עם מספר מעקב."
+          }
+        },
+        "t2": {
+          "type": "point",
+          "settings": {
+            "icon": "return",
+            "title": "30 יום להחזר כספי",
+            "text": "בהתאם למדיניות ההחזרות באתר."
+          }
+        },
+        "t3": {
+          "type": "point",
+          "settings": {
+            "icon": "lock",
+            "title": "תשלום מאובטח",
+            "text": "פרטי הכרטיס נמסרים ישירות לחברת הסליקה."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pay_label": "תשלום מאובטח בכרטיס אשראי"
+      }
+    },
+    "end": {
+      "type": "df-end",
+      "settings": {
+        "show_also": false,
+        "also_heading": "",
+        "also_text": "",
+        "also_collection": "",
+        "also_limit": 4,
+        "product": "",
+        "image": "shopify://shop_images/dofek-black-studio.png",
+        "alt": "תומך ברך DOFEK בשחור על רקע כהה",
+        "kicker": "ההצעה של DOFEK",
+        "heading": "תומך ברך DOFEK",
+        "text": "תומך אחד או חבילת זוג, לבחירתכם.",
+        "cta_label": "לבחירת מידה ולהזמנה",
+        "link": "#dp-buy",
+        "note": "משלוח חינם · 10–14 ימי עסקים · 30 יום להחזר כספי בהתאם למדיניות."
+      }
+    },
+    "nye_slim": {
+      "type": "df-nye-band",
+      "settings": {
+        "layout": "slim",
+        "heading": "קונים תומך\nומקבלים את\nהשני במתנה",
+        "text": "מבצע פתיחת שנה"
+      }
+    },
+    "nye_pair": {
+      "type": "df-nye-band",
+      "settings": {
+        "layout": "pair",
+        "image": "shopify://shop_images/ny27-pair.jpg",
+        "image_alt": "שני תומכי ברך DOFEK, שחור ולבן, יוצאים מקופסת מתנה מתחת לבלוני זהב 2027",
+        "heading": "מתחילים את 2027 בזוג",
+        "text": "תומך לכל ברך, או אחד לכם ואחד למי שאוהבים. בוחרים צבע ומידה לכל תומך בנפרד.",
+        "label": "לבחירת הזוג",
+        "link": "#dp-buy"
+      }
+    }
+  },
+  "order": [
+    "nye_slim",
+    "buy",
+    "buyhelp",
+    "problem",
+    "clip",
+    "features",
+    "steps",
+    "nye_pair",
+    "compare",
+    "testimonials",
+    "review",
+    "sizes",
+    "voices",
+    "faq",
+    "proof",
+    "trust",
+    "end"
+  ]
+}
